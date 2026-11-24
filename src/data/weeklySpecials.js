@@ -1,12 +1,36 @@
 import disneyImage from "../assets/specials/disney-world.png";
-import mscImage from "../assets/specials/msc-family-cruise.webp";
+import beachesImage from "../assets/specials/beaches-resort.webp";
 
 const cruiseImage = "https://images.unsplash.com/photo-1548574505-5e239809ee19?auto=format&fit=crop&w=1200&q=85";
 
-export const weeklySpecialsLastUpdated = "October 28, 2026";
+export const weeklySpecialsLastUpdated = "November 24, 2026";
 
 export function buildWeeklySpecials(brandLogos) {
   return [
+    {
+      line: "Beaches Resorts", logo: brandLogos.beaches, image: beachesImage,
+      sourceUrl: "https://www.beaches.com/black-friday-registration/",
+      headline: "Turks & Caicos: $1,000 Room Credit on Eligible 7-Night Stays",
+      offer: "Beaches’ Black Friday sale adds a $1,000 instant room credit on eligible seven-night stays. Qualifying dates and airfare can add a $500 air credit.",
+      bestFor: "Families planning a 2027 all-inclusive beach vacation",
+      finePrint: "Book by December 1, 2026. Instant room credit applies to qualifying stays through December 31, 2028. For the $500 air credit on an eligible seven-night stay, travel November 28, 2026–August 6, 2027, excluding December 21–January 1, February 11–18 and March 13–April 2. Airfare must be booked through Beaches and the booking must include two adults with two paid airline tickets. New bookings only; room category and availability restrictions apply.",
+    },
+    {
+      line: "Princess Cruises", logo: { name: "Princess Cruises" }, image: cruiseImage,
+      sourceUrl: "https://www.princess.com/cruise-deals-promotions/limited-time-offer",
+      headline: "Blue Friday: Up to 50% Off Select Cruise Fares",
+      offer: "Select voyages also offer no cruise fare for the third and fourth guests sharing a stateroom with two paying guests. Taxes and fees still apply.",
+      bestFor: "Families comparing Alaska, Caribbean or Europe cruises",
+      finePrint: "Book by December 7, 2026. Up to 50% off applies to qualifying fares for the first two guests. Third- and fourth-guest fare offers are limited by sailing, stateroom and availability; confirm the full price for everyone traveling.",
+    },
+    {
+      line: "Virgin Voyages", logo: brandLogos.virgin,
+      sourceUrl: "https://www.virginvoyages.com/promotional-terms-and-conditions",
+      headline: "Black Friday: 80% Off the Second Sailor’s Fare",
+      offer: "Two adults sharing an eligible cabin get the equivalent of 40% off each base voyage fare. Eligible 6–9-night Sea Terrace bookings also receive a $250 Bar Tab per cabin.",
+      bestFor: "Couples and friends looking for an adults-only cruise",
+      finePrint: "Book by 11:59 p.m. ET December 3, 2026. Fare and Bar Tab eligibility differ by cabin. Lock It In, Insider, Sea View and Mega RockStar cabins do not receive the Bar Tab. Charter voyages are excluded; availability and combination restrictions apply.",
+    },
     {
       line: "AmaWaterways", logo: brandLogos.amaWaterways, image: cruiseImage,
       sourceUrl: "https://www.amawaterways.com/offers/save",
@@ -22,22 +46,6 @@ export function buildWeeklySpecials(brandLogos) {
       offer: "Save on select Disney Resorts Collection room-and-ticket packages of at least four nights and four ticket days. Eligible Value-resort packages generally save $40–$60 per night; the $250 maximum applies to selected resorts and dates.",
       bestFor: "Spring Break and summer 2027 Disney family vacations",
       finePrint: "Valid for select stays January 3–July 28, 2027. No fixed public booking deadline; resort, date and room exclusions apply and allocated inventory is limited. Cannot combine with another discount. A separate room-only offer provides up to 25% savings for select stays January 3–April 29, 2027.",
-    },
-    {
-      line: "Princess Cruises", logo: { name: "Princess Cruises" }, image: cruiseImage,
-      sourceUrl: "https://www.princess.com/cruise-deals-promotions/limited-time-offer",
-      headline: "Fall Savings: Up to 45% Off + $99 Deposits",
-      offer: "Selected voyages include instant fare savings and free third and fourth guest fares. A 6–8-day Balcony booking receives $150 instant savings per double-occupancy stateroom.",
-      bestFor: "Families and couples planning Alaska, Caribbean, Europe and other cruise vacations",
-      finePrint: "Book October 13–November 5, 2026 for selected voyages and categories; eligible travel dates vary. Up to 45% off is measured against launch fares and applies to guests 1–2. The advertised $450 instant savings requires a 13–17-day Mini-Suite or Suite, based on two guests. Free guests still pay required fees, taxes and expenses. The $99 deposit is per person for guests 1–2 and does not reduce the fare; full suites, Sanctuary Collection, World Cruises, voyages of 45+ days and bookings within final payment are excluded from the deposit offer. Capacity controls and combinability restrictions apply.",
-    },
-    {
-      line: "MSC Cruises", logo: brandLogos.msc, image: mscImage,
-      sourceUrl: "https://www.msccruisesusa.com/deals/promo-terms-and-conditions",
-      headline: "Up to 35% Off + Kids Sail Free",
-      offer: "Save on selected Bahamas, Caribbean, European and other cruises. Eligible children age 17 and younger receive free third or fourth guest cruise fares.",
-      bestFor: "Families seeking value on selected ocean cruises",
-      finePrint: "Book October 20–November 5, 2026 for selected departures; eligible travel dates vary. The fare discount applies to guests 1–2. New U.S. bookings only; limited inventory and combinability. Free children still pay government fees and taxes, and Kids Sail Free excludes Yacht Club. This cruise-only promotion does not include onboard credit, drinks or Wi-Fi. Confirm sailing, cabin and full family price before booking.",
     },
     {
       line: "Holland America", logo: { name: "Holland America Line" }, image: cruiseImage,

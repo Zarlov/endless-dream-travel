@@ -1,43 +1,27 @@
 import disneyImage from "../assets/specials/disney-world.png";
-import beachesImage from "../assets/specials/beaches-resort.webp";
+import vikingImage from "../assets/specials/viking.jpg";
 
 const cruiseImage = "https://images.unsplash.com/photo-1548574505-5e239809ee19?auto=format&fit=crop&w=1200&q=85";
 
-export const weeklySpecialsLastUpdated = "November 24, 2026";
+export const weeklySpecialsLastUpdated = "December 1, 2026";
 
 export function buildWeeklySpecials(brandLogos) {
   return [
-    {
-      line: "Beaches Resorts", logo: brandLogos.beaches, image: beachesImage,
-      sourceUrl: "https://www.beaches.com/black-friday-registration/",
-      headline: "Turks & Caicos: $1,000 Room Credit on Eligible 7-Night Stays",
-      offer: "Beaches’ Black Friday sale adds a $1,000 instant room credit on eligible seven-night stays. Qualifying dates and airfare can add a $500 air credit.",
-      bestFor: "Families planning a 2027 all-inclusive beach vacation",
-      finePrint: "Book by December 1, 2026. Instant room credit applies to qualifying stays through December 31, 2028. For the $500 air credit on an eligible seven-night stay, travel November 28, 2026–August 6, 2027, excluding December 21–January 1, February 11–18 and March 13–April 2. Airfare must be booked through Beaches and the booking must include two adults with two paid airline tickets. New bookings only; room category and availability restrictions apply.",
-    },
-    {
-      line: "Princess Cruises", logo: { name: "Princess Cruises" }, image: cruiseImage,
-      sourceUrl: "https://www.princess.com/cruise-deals-promotions/limited-time-offer",
-      headline: "Blue Friday: Up to 50% Off Select Cruise Fares",
-      offer: "Select voyages also offer no cruise fare for the third and fourth guests sharing a stateroom with two paying guests. Taxes and fees still apply.",
-      bestFor: "Families comparing Alaska, Caribbean or Europe cruises",
-      finePrint: "Book by December 7, 2026. Up to 50% off applies to qualifying fares for the first two guests. Third- and fourth-guest fare offers are limited by sailing, stateroom and availability; confirm the full price for everyone traveling.",
-    },
-    {
-      line: "Virgin Voyages", logo: brandLogos.virgin,
-      sourceUrl: "https://www.virginvoyages.com/promotional-terms-and-conditions",
-      headline: "Black Friday: 80% Off the Second Sailor’s Fare",
-      offer: "Two adults sharing an eligible cabin get the equivalent of 40% off each base voyage fare. Eligible 6–9-night Sea Terrace bookings also receive a $250 Bar Tab per cabin.",
-      bestFor: "Couples and friends looking for an adults-only cruise",
-      finePrint: "Book by 11:59 p.m. ET December 3, 2026. Fare and Bar Tab eligibility differ by cabin. Lock It In, Insider, Sea View and Mega RockStar cabins do not receive the Bar Tab. Charter voyages are excluded; availability and combination restrictions apply.",
-    },
     {
       line: "AmaWaterways", logo: brandLogos.amaWaterways, image: cruiseImage,
       sourceUrl: "https://www.amawaterways.com/offers/save",
       headline: "Save Up to $2,500 + a Balcony Upgrade",
       offer: "Season of More adds a complimentary one-category upgrade for eligible balcony cabins, or $250 onboard credit per stateroom for suites.",
       bestFor: "River-cruise travelers planning Europe, the Mekong, Egypt or Colombia",
-      finePrint: "Book October 1–December 31, 2026 for select 2026–28 river cruises; Africa is excluded. Savings vary by sailing and are per stateroom based on double occupancy. Upgrades apply to eligible balcony categories, excluding suites, and depend on availability. Suites receive $250 onboard credit instead of the upgrade. Airfare, land packages, visas and gratuities are additional; combinability restrictions apply.",
+      finePrint: "Book October 1–December 31, 2026 for select 2026–28 river cruises; Africa is excluded. Savings vary by sailing and are per stateroom based on double occupancy. Solo cruise savings are half the stated per-stateroom amount. Upgrades apply to eligible balcony categories, excluding suites, and depend on availability. Suites receive $250 onboard credit instead of the upgrade. Airfare, land packages, visas and gratuities are additional; combinability restrictions apply.",
+    },
+    {
+      line: "Viking", logo: brandLogos.viking, image: vikingImage,
+      sourceUrl: "https://www.vikingcruises.com/oceans/promotions.html",
+      headline: "December Ocean Offers: Save Up to $6,000 Per Couple",
+      offer: "Explore select ocean voyages with special fares, airfare offers and a $25 deposit on qualifying departures. The maximum fare savings apply only to certain itineraries, dates and cabin categories.",
+      bestFor: "Couples planning an ocean cruise in the British Isles, Scandinavia or beyond",
+      finePrint: "Book December 1–31, 2026 for select 2026–29 ocean sailings. The $25 deposit applies from May 2027 on voyages of 35 days or less and from July 2027 on longer voyages; World Cruises are excluded. For 2027 voyages, final payment is due January 7, 2027 or 120 days before departure, whichever comes first. Airfare offers vary by gateway and departure.",
     },
     {
       line: "Walt Disney World", logo: brandLogos.disneyWorld, image: disneyImage,
@@ -48,8 +32,24 @@ export function buildWeeklySpecials(brandLogos) {
       finePrint: "Valid for select stays January 3–July 28, 2027. No fixed public booking deadline; resort, date and room exclusions apply and allocated inventory is limited. Cannot combine with another discount. A separate room-only offer provides up to 25% savings for select stays January 3–April 29, 2027.",
     },
     {
+      line: "MSC Cruises", logo: brandLogos.msc, image: cruiseImage,
+      sourceUrl: "https://www.msccruisesusa.com/deals/epic-europe-sale",
+      headline: "Epic Europe Sale: Save Up to $600 Per Stateroom",
+      offer: "Save on the fare for select Mediterranean and Northern Europe cruises, including departures in 2027.",
+      bestFor: "Travelers planning a European cruise",
+      finePrint: "Book November 13–December 10, 2026. Select departures only; the savings are based on double occupancy. New U.S. bookings only. MSC Yacht Club and group bookings are excluded. Availability and limits on combining offers apply.",
+    },
+    {
+      line: "Seabourn", logo: { name: "Seabourn" }, image: cruiseImage,
+      sourceUrl: "https://www.seabourn.com/en/us/special-offers/black-friday-sale",
+      headline: "Veranda Suite Upgrades and $500 Shipboard Credit",
+      offer: "Qualifying Veranda suites can receive a two-category upgrade. Eligible Oceanview and Veranda suites receive $500 shipboard credit per suite; Penthouse and higher categories receive $2,000.",
+      bestFor: "Luxury travelers comparing small-ship ocean and expedition cruises",
+      finePrint: "Book by December 8, 2026 for select sailings departing in 2026 or later. New bookings only; full World and Grand Voyages are excluded. Upgrades are limited by category and availability. Credit is for onboard spending and has no cash value. Confirm deposit and final-payment terms before booking.",
+    },
+    {
       line: "Holland America", logo: { name: "Holland America Line" }, image: cruiseImage,
-      sourceUrl: "https://www.hollandamerica.com/en/us/cruise-deals/terms?ICID=INTHWEB20260728RBFR5ASV7D",
+      sourceUrl: "https://www.hollandamerica.com/en/us/cruise-deals/terms",
       headline: "Save on Sunshine: Up to 50% Off",
       offer: "Selected 2026–27 voyages offer fare savings for the first two guests sharing a stateroom.",
       bestFor: "Couples and destination-focused travelers planning 2026–27 cruises",

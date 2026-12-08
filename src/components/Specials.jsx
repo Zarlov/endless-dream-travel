@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { getActiveSpecials, weeklySpecialsLastUpdated } from "../data/weeklySpecials.js";
+import { supplierLinks } from "../data/supplierLinks.js";
 import disneyCruise from "../assets/specials/disney-castaway-cay.webp";
 import disneyParks from "../assets/specials/disney-world.png";
 import virgin from "../assets/specials/virgin-ibiza-sunset.webp";
@@ -58,6 +59,7 @@ const dateLabel = (date) => formatter.format(new Date(`${date}T12:00:00Z`));
 
 function DealCard({ deal, onQuote }) {
   const visual = visuals[deal.visual];
+  const supplierLink = supplierLinks.get(deal.line);
   const titleId = `deal-${deal.id}`;
   return (
     <article className="deal" aria-labelledby={titleId}>
@@ -84,6 +86,7 @@ function DealCard({ deal, onQuote }) {
           <p>{deal.terms}</p>
           <a className="textLink" href={deal.sourceUrl} target="_blank" rel="noopener noreferrer">View supplier terms<span className="sr-only"> (new tab)</span></a>
         </details>
+        {supplierLink && <a className="textLink dealPartner" href={supplierLink.href} target="_blank" rel="noopener noreferrer">{supplierLink.label}<span className="sr-only"> (new tab)</span></a>}
         <a href="#contact" className="btn dealAction" onClick={() => onQuote(deal)} aria-label={`Ask Amy about ${deal.line}: ${deal.headline}`}>Ask Amy about this deal</a>
       </div>
     </article>

@@ -1,67 +1,113 @@
-import disneyImage from "../assets/specials/disney-world.png";
-import vikingImage from "../assets/specials/viking.jpg";
+// Display order is the editorial ranking. Update this file and the review
+// date together after checking supplier terms; leave flash sales off the site.
+export const weeklySpecialsLastUpdated = "2026-12-08";
+export const weeklySpecials = [
+  {
+    id: "disney-cruise-parks", line: "Disney Cruise Line", category: "disney", tripType: "Disney cruise",
+    callout: "Best for families", visual: "disneyParks",
+    headline: "Cruise + Walt Disney World tickets",
+    offer: "Get one park day on eligible 3-night cruises or two park days on eligible cruises of 4 nights or more.",
+    travel: "Select Florida sailings · Apr–Sep 2027", bookBy: "2027-01-06",
+    terms: "For guests ages 3 and older. One park per day; park reservations required. Tickets expire September 30, 2027. Concierge and suites are excluded. Cannot combine with other offers.",
+    sourceUrl: "https://disneycruise.disney.go.com/special-offers/ticket-offer/",
+  },
+  {
+    id: "virgin-wave", line: "Virgin Voyages", category: "ocean", tripType: "Ocean cruise",
+    callout: "Best for couples", visual: "virgin",
+    headline: "80% off the second guest’s fare",
+    offer: "An eligible 6–9-night Sea Terrace balcony also gets $200 in drinks credit per cabin.",
+    travel: "Select sailings · through Oct 28, 2028", bookBy: "2027-01-28",
+    terms: "The fare discount and drinks credit have different cabin rules. The $600 drinks credit applies to eligible RockStar suites on cruises of 14 nights or more. Mega RockStar and Lock-It-In cabins do not receive the drinks credit.",
+    sourceUrl: "https://www.virginvoyages.com/cruise-deals/most-inclusive-cruise-deal-offer",
+  },
+  {
+    id: "explora-festive", line: "Explora Journeys", category: "ocean", tripType: "Ocean cruise",
+    callout: "Best luxury offer", visual: "explora",
+    headline: "Up to 30% off with a 5% deposit",
+    offer: "The flexible fare includes a reduced deposit and standard cancellation terms on eligible journeys.",
+    travel: "Select voyages · including 2027–28", bookBy: "2027-01-05",
+    terms: "The separate up-to-40% offer requires payment in full at booking and cannot be refunded or changed. Available for new bookings on eligible voyages. Monaco Grand Prix fares are excluded.",
+    sourceUrl: "https://explorajourneys.com/us/en/info/special-offers/exclusive-invitation",
+  },
+  {
+    id: "disney-world-spring", line: "Walt Disney World", category: "disney", tripType: "Disney vacation",
+    callout: "Spring & summer pick", visual: "disneyParks",
+    headline: "Save on your resort stay and park tickets",
+    offer: "Eligible Value resorts save up to $60 per night. Select other resorts reach $250 per night on qualifying dates.",
+    travel: "Select stays · Jan 3–Jul 28, 2027", bookBy: null, availableThrough: "2027-07-28",
+    terms: "Minimum four hotel nights and four ticket days. The $250 nightly maximum applies at select resorts from February 28. All guests in the room must be on the same package. Limited inventory; Disney does not publish a fixed booking deadline.",
+    sourceUrl: "https://disneyworld.disney.go.com/special-offers/spring-2027-package-offer/",
+  },
+  {
+    id: "royal-family", line: "Royal Caribbean", category: "ocean", tripType: "Ocean cruise",
+    callout: "Family cruise pick", visual: "royal",
+    headline: "60% off the second guest’s fare",
+    offer: "Guests 3 and 4 can also sail fare-free on eligible voyages of three nights or longer.",
+    travel: "Select departures · Dec 9, 2026 onward", bookBy: "2027-01-04",
+    terms: "Taxes, fees and port expenses still apply. Many holiday, spring break, summer and Alaska cruisetour dates are excluded from the free fares.",
+    sourceUrl: "https://www.royalcaribbean.com/terms-and-conditions/promotions/dec-offday-800-is-1208-dec-2026",
+  },
+  {
+    id: "msc-holiday", line: "MSC Cruises", category: "ocean", tripType: "Ocean cruise",
+    callout: "Family cruise pick", visual: "msc",
+    headline: "Up to 30% off + select kids’ fares",
+    offer: "The discount applies to guests 1 and 2. Eligible children can sail fare-free as the third or fourth guest.",
+    travel: "Select voyages · including 2027", bookBy: "2026-12-28",
+    terms: "New U.S. bookings only; taxes and fees apply. Yacht Club is excluded from Kids Sail Free. A separate eligible drinks and Wi-Fi rate offers $150 in onboard credit for 5–9-night balconies or up to $1,000 for a 10+ night Yacht Club sailing; ask Amy to compare the fares.",
+    sourceUrl: "https://www.msccruisesusa.com/deals/promo-terms-and-conditions",
+  },
+  {
+    id: "ama-season", line: "AmaWaterways", category: "river", tripType: "River cruise",
+    callout: "Best river cruise", visual: "ama",
+    headline: "Up to $2,500 off + a balcony upgrade",
+    offer: "Eligible balconies get a one-category upgrade. Qualifying suites receive $250 onboard credit instead.",
+    travel: "Select river cruises · 2026–28", bookBy: "2026-12-31",
+    terms: "Savings are per cabin at double occupancy. Select departures in Europe, the Mekong, Egypt and Colombia. Upgrades depend on availability and do not apply to suites.",
+    sourceUrl: "https://www.amawaterways.com/offers/save",
+  },
+  {
+    id: "norwegian-fares", line: "Norwegian Cruise Line", category: "ocean", tripType: "Ocean cruise",
+    callout: "Compare cruise fares", visual: "ncl",
+    headline: "50% off cruise fares",
+    offer: "The fare promotion covers sailings open for sale and includes eligible guarantee cabins.",
+    travel: "Sailings open for sale · select exclusions", bookBy: "2026-12-27",
+    terms: "New bookings. Ends at 11:59 p.m. ET. Excludes charters, inaugural sailings and land portions of cruisetours. Prepaid service charges and short-term onboard credit are not included in this offer.",
+    sourceUrl: "https://www.ncl.com/cruise-deals/promotion-terms",
+  },
+  {
+    id: "oceania-holiday", line: "Oceania Cruises", category: "ocean", tripType: "Ocean cruise",
+    callout: "Luxury fare pick", visual: "oceania",
+    headline: "Up to 50% off select voyages",
+    offer: "Explore select 2027 sailings and choose wine and beer or shore-excursion credit on qualifying bookings.",
+    travel: "Select voyages · 2027", bookBy: "2026-12-27",
+    terms: "New bookings only; available in select cabin categories. Use code HOBF. The excursion benefit varies by voyage length and is separate from the fare discount.",
+    sourceUrl: "https://experience.oceaniacruises.com/special-offers/holiday-sale",
+  },
+  {
+    id: "viking-holiday", line: "Viking", category: "ocean", tripType: "Ocean cruise",
+    callout: "Ocean & air savings", visual: "viking",
+    headline: "Up to $6,000 in savings per couple",
+    offer: "Some ocean itineraries include airfare offers or a $25 deposit per person.",
+    travel: "Select ocean voyages · 2026–29", bookBy: "2026-12-31",
+    terms: "The maximum applies to specific voyages and cabin categories. Air offers vary by gateway. Deposit eligibility depends on length and departure date; World Cruises are excluded. Early final payment may apply.",
+    sourceUrl: "https://www.vikingcruises.com/oceans/search-cruises/index.html",
+  },
+  {
+    id: "holland-sunshine", line: "Holland America Line", category: "ocean", tripType: "Ocean cruise",
+    callout: "Warm-weather pick", visual: "holland",
+    headline: "Up to 50% off warm-weather cruises",
+    offer: "Check Caribbean, Mexico and Panama Canal sailings for launch-fare discounts for the first two guests.",
+    travel: "Select departures · 2026–27", bookBy: "2026-12-31",
+    terms: "New bookings at double occupancy, subject to availability. Grand Voyages and cruises of three days or less are excluded. The advertised percentage is measured against launch fare.",
+    sourceUrl: "https://www.hollandamerica.com/en/us/cruise-deals",
+  },
+];
 
-const cruiseImage = "https://images.unsplash.com/photo-1548574505-5e239809ee19?auto=format&fit=crop&w=1200&q=85";
-
-export const weeklySpecialsLastUpdated = "December 1, 2026";
-
-export function buildWeeklySpecials(brandLogos) {
-  return [
-    {
-      line: "AmaWaterways", logo: brandLogos.amaWaterways, image: cruiseImage,
-      sourceUrl: "https://www.amawaterways.com/offers/save",
-      headline: "Save Up to $2,500 + a Balcony Upgrade",
-      offer: "Season of More adds a complimentary one-category upgrade for eligible balcony cabins, or $250 onboard credit per stateroom for suites.",
-      bestFor: "River-cruise travelers planning Europe, the Mekong, Egypt or Colombia",
-      finePrint: "Book October 1–December 31, 2026 for select 2026–28 river cruises; Africa is excluded. Savings vary by sailing and are per stateroom based on double occupancy. Solo cruise savings are half the stated per-stateroom amount. Upgrades apply to eligible balcony categories, excluding suites, and depend on availability. Suites receive $250 onboard credit instead of the upgrade. Airfare, land packages, visas and gratuities are additional; combinability restrictions apply.",
-    },
-    {
-      line: "Viking", logo: brandLogos.viking, image: vikingImage,
-      sourceUrl: "https://www.vikingcruises.com/oceans/promotions.html",
-      headline: "December Ocean Offers: Save Up to $6,000 Per Couple",
-      offer: "Explore select ocean voyages with special fares, airfare offers and a $25 deposit on qualifying departures. The maximum fare savings apply only to certain itineraries, dates and cabin categories.",
-      bestFor: "Couples planning an ocean cruise in the British Isles, Scandinavia or beyond",
-      finePrint: "Book December 1–31, 2026 for select 2026–29 ocean sailings. The $25 deposit applies from May 2027 on voyages of 35 days or less and from July 2027 on longer voyages; World Cruises are excluded. For 2027 voyages, final payment is due January 7, 2027 or 120 days before departure, whichever comes first. Airfare offers vary by gateway and departure.",
-    },
-    {
-      line: "Walt Disney World", logo: brandLogos.disneyWorld, image: disneyImage,
-      sourceUrl: "https://disneyworld.disney.go.com/special-offers/spring-2027-package-offer/",
-      headline: "Save Up to $250 Per Night on Spring 2027 Packages",
-      offer: "Save on select Disney Resorts Collection room-and-ticket packages of at least four nights and four ticket days. Eligible Value-resort packages generally save $40–$60 per night; the $250 maximum applies to selected resorts and dates.",
-      bestFor: "Spring Break and summer 2027 Disney family vacations",
-      finePrint: "Valid for select stays January 3–July 28, 2027. No fixed public booking deadline; resort, date and room exclusions apply and allocated inventory is limited. Cannot combine with another discount. A separate room-only offer provides up to 25% savings for select stays January 3–April 29, 2027.",
-    },
-    {
-      line: "MSC Cruises", logo: brandLogos.msc, image: cruiseImage,
-      sourceUrl: "https://www.msccruisesusa.com/deals/epic-europe-sale",
-      headline: "Epic Europe Sale: Save Up to $600 Per Stateroom",
-      offer: "Save on the fare for select Mediterranean and Northern Europe cruises, including departures in 2027.",
-      bestFor: "Travelers planning a European cruise",
-      finePrint: "Book November 13–December 10, 2026. Select departures only; the savings are based on double occupancy. New U.S. bookings only. MSC Yacht Club and group bookings are excluded. Availability and limits on combining offers apply.",
-    },
-    {
-      line: "Seabourn", logo: { name: "Seabourn" }, image: cruiseImage,
-      sourceUrl: "https://www.seabourn.com/en/us/special-offers/black-friday-sale",
-      headline: "Veranda Suite Upgrades and $500 Shipboard Credit",
-      offer: "Qualifying Veranda suites can receive a two-category upgrade. Eligible Oceanview and Veranda suites receive $500 shipboard credit per suite; Penthouse and higher categories receive $2,000.",
-      bestFor: "Luxury travelers comparing small-ship ocean and expedition cruises",
-      finePrint: "Book by December 8, 2026 for select sailings departing in 2026 or later. New bookings only; full World and Grand Voyages are excluded. Upgrades are limited by category and availability. Credit is for onboard spending and has no cash value. Confirm deposit and final-payment terms before booking.",
-    },
-    {
-      line: "Holland America", logo: { name: "Holland America Line" }, image: cruiseImage,
-      sourceUrl: "https://www.hollandamerica.com/en/us/cruise-deals/terms",
-      headline: "Save on Sunshine: Up to 50% Off",
-      offer: "Selected 2026–27 voyages offer fare savings for the first two guests sharing a stateroom.",
-      bestFor: "Couples and destination-focused travelers planning 2026–27 cruises",
-      finePrint: "Book by December 31, 2026 for selected 2026–27 departures. New bookings only, based on double occupancy and available inventory. Up to 50% off is measured against launch fares, which may not have resulted in actual sales. Grand Voyages and cruises of three days or less are excluded. Confirm current fare and package inclusions before booking.",
-    },
-    {
-      line: "Disney Cruise Line", logo: brandLogos.dcl, image: cruiseImage,
-      sourceUrl: "https://disneycruise.disney.go.com/special-offers/buy-2-get-2-half-off/",
-      headline: "Disney Adventure: 50% Off Third & Fourth Guests",
-      offer: "Sail from Singapore with half-price voyage fares for the third and fourth guests sharing a stateroom with two full-fare guests.",
-      bestFor: "Families planning a Singapore vacation with a Disney cruise",
-      finePrint: "Book by December 20, 2026 for selected Disney Adventure sailings January 4–December 16, 2027. February 4 and 8 and March 8 and 22, 2027 are excluded. Eligible categories 05A–11A only; Concierge and Suites excluded. Taxes, port expenses, gratuities and Port Adventures cost extra. Cannot combine with other discounts. Limited allocated inventory; eligible existing bookings require Disney to apply the offer. Airfare to Singapore is additional.",
-    },
-  ];
+export function getActiveSpecials(date = new Date()) {
+  const parts = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(date);
+  const { year, month, day } = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
+  const localDay = `${year}-${month}-${day}`;
+  return weeklySpecials
+    .filter(({ bookBy, availableThrough }) => localDay <= (bookBy ?? availableThrough))
+    .map((offer, index) => ({ ...offer, rank: index + 1 }));
 }

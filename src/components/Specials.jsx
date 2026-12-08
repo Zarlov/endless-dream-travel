@@ -1,16 +1,27 @@
 import { useState } from "react";
 import { getActiveSpecials, weeklySpecialsLastUpdated } from "../data/weeklySpecials.js";
-import disneyCruise from "../assets/specials/disney-wish.webp";
+import disneyCruise from "../assets/specials/disney-castaway-cay.webp";
 import disneyParks from "../assets/specials/disney-world.png";
-import virgin from "../assets/specials/scarlet-lady.webp";
-import explora from "../assets/specials/explora-journeys.webp";
-import royal from "../assets/specials/icon-of-the-seas.webp";
+import virgin from "../assets/specials/virgin-ibiza-sunset.webp";
+import explora from "../assets/specials/explora-lipari-harbor.webp";
+import royal from "../assets/specials/royal-cococay.webp";
 import msc from "../assets/specials/msc-family-cruise.webp";
-import ama from "../assets/specials/amawaterways.jpg";
-import ncl from "../assets/specials/norwegian-prima.webp";
-import oceania from "../assets/specials/oceania-marina.webp";
-import viking from "../assets/specials/viking-star.webp";
-import holland from "../assets/specials/hal-rotterdam.webp";
+import ama from "../assets/specials/ama-durnstein-danube.webp";
+import ncl from "../assets/specials/norwegian-great-stirrup-cay.webp";
+import oceania from "../assets/specials/oceania-barcelona-market.webp";
+import viking from "../assets/specials/viking-geirangerfjord.webp";
+import holland from "../assets/specials/holland-willemstad.webp";
+import dclLogo from "../assets/brands/dcl.png";
+import parksLogo from "../assets/brands/disney-world-logo.png";
+import virginLogo from "../assets/brands/virgin.png";
+import exploraLogo from "../assets/brands/explora-mandala.svg";
+import royalLogo from "../assets/brands/rccl.png";
+import mscLogo from "../assets/brands/msc.png";
+import amaLogo from "../assets/brands/amawaterways.jpg";
+import nclLogo from "../assets/brands/ncl.png";
+import oceaniaLogo from "../assets/brands/oceania-wordmark.svg";
+import vikingLogo from "../assets/brands/viking-wordmark.svg";
+import hollandLogo from "../assets/brands/holland-america-wordmark.svg";
 
 const filters = [
   ["all", "All offers"],
@@ -20,21 +31,27 @@ const filters = [
   ["resort", "All-inclusive resorts"],
 ];
 const commons = "https://commons.wikimedia.org/wiki/File:";
-function shipPhoto(src, alt, author, file, license = "by-sa") {
-  return { src, alt, credit: { author, url: commons + file, license } };
+function photo(src, alt, logo, author, file, license = "by-sa", version = "4.0") {
+  return { src, alt, logo, credit: { author, url: commons + file, license, version } };
 }
 const visuals = {
-  disneyCruise: shipPhoto(disneyCruise, "Disney Wish in Port Canaveral", "Larry D. Moore", "Wish_in_Port_Canaveral_2024.jpg", "by"),
-  disneyParks: { src: disneyParks, alt: "Family enjoying Walt Disney World" },
-  virgin: shipPhoto(virgin, "Virgin Voyages’ Scarlet Lady off Genoa", "Sidvics", "Virgin_Voyages_-_Scarlet_Lady_-_In_partenza_dal_porto_di_Genova_-_25_09_2020.jpg"),
-  explora: { src: explora, alt: "A luxury ship sailing past a coastal city" },
-  royal: shipPhoto(royal, "Royal Caribbean’s Icon of the Seas off Puerto Rico", "Corey Seeman", "Icon_of_the_Seas_Puerto_Rico_2025_(cropped).jpg"),
-  msc: { src: msc, alt: "Travelers looking out at a cruise ship in the Caribbean" },
-  ama: { src: ama, alt: "AmaWaterways river cruise ship" },
-  ncl: shipPhoto(ncl, "Norwegian Prima sailing through Amsterdam", "Chrissy85", "Norwegian_Prima_in_Amsterdam.jpg"),
-  oceania: shipPhoto(oceania, "Oceania’s Marina in Sète, France", "Christian Ferrer", "Marina_(ship,_2011),_S%C3%A8te_01.jpg", "by"),
-  viking: shipPhoto(viking, "Viking Star in Norway’s Geirangerfjord", "Tiraspolsky", "Cruise_ship_Viking_Star._Geirangerfjord._Norway.jpg"),
-  holland: shipPhoto(holland, "Holland America’s Rotterdam beside the Rotterdam skyline", "Ymblanter", "Rotterdam_Ship_at_Holland_America_Line_Terminal_1.jpg"),
+  disneyCruise: photo(disneyCruise, "Families swimming at Disney’s Castaway Cay with Disney Magic in the distance", dclLogo, "Soprano For Now", "Castaway_Cay_beach.jpg", "by", "2.0"),
+  disneyParks: { src: disneyParks, alt: "Family enjoying Walt Disney World", logo: parksLogo },
+  virgin: photo(virgin, "Sunset over the water at Cala Comte, Ibiza", virginLogo, "AinaCE", "Sunset_Cala_Comte.JPG"),
+  explora: {
+    ...photo(explora, "Lipari’s harbor and hilltop castle in Sicily", exploraLogo, "Francesco Tosoni (Super nabla)", "Lipari._Castello_di_Lipari_da_Marina_Corta_(01521).JPG"),
+    logoLabel: "Explora Journeys",
+  },
+  royal: photo(royal, "Colorful attractions and turquoise water at Perfect Day at CocoCay", royalLogo, "Larry D. Moore", "CocoCay_Bahamas_2024.jpg", "by"),
+  msc: { src: msc, alt: "Family looking out over a Caribbean cove", logo: mscLogo },
+  ama: photo(ama, "Dürnstein and the Danube in Austria’s Wachau Valley", amaLogo, "HueSatLum", "D%C3%BCrnstein_from_above.jpg"),
+  ncl: photo(ncl, "Turquoise water and a lighthouse at Great Stirrup Cay", nclLogo, "Larry D. Moore", "Great_Stirrup_Cay_2024.jpg", "by"),
+  oceania: photo(oceania, "Fruit and produce stalls at Barcelona’s La Boqueria market", oceaniaLogo, "Moheen Reeyad", "Fruit_stalls_in_Mercat_de_la_Boqueria_(01).jpg"),
+  viking: photo(viking, "Mountain scenery overlooking Norway’s Geirangerfjord", vikingLogo, "Saipal Oslo, Norway", "Geirangerfjord_-_Flydalsjuvet.jpg", "by", "2.0"),
+  holland: {
+    ...photo(holland, "Colorful waterfront buildings in Willemstad, Curaçao", hollandLogo, "fraganda", "Handelskade_Willemstad_-_Curacao.jpg"),
+    inverseLogo: true,
+  },
 };
 const formatter = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 const dateLabel = (date) => formatter.format(new Date(`${date}T12:00:00Z`));
@@ -45,7 +62,13 @@ function DealCard({ deal, onQuote }) {
   return (
     <article className="deal" aria-labelledby={titleId}>
       <div className={`dealMedia${visual ? "" : " dealMediaPlain"}`}>
-        {visual && <img src={visual.src} alt={visual.alt} loading="lazy" decoding="async" />}
+        {visual && <img className="dealPhoto" src={visual.src} alt={visual.alt} loading="lazy" decoding="async" />}
+        {visual?.logo && (
+          <span className={`dealBrand${visual.inverseLogo ? " dealBrandInverse" : ""}${visual.logoLabel ? " dealBrandStacked" : ""}`} aria-hidden="true">
+            <img src={visual.logo} alt="" loading="lazy" decoding="async" />
+            {visual.logoLabel && <span>{visual.logoLabel}</span>}
+          </span>
+        )}
         <span className="number" aria-label={`Overall rank ${deal.rank}`}>#{deal.rank}</span>
       </div>
       <div className="dealBody">
@@ -99,10 +122,10 @@ export default function Specials({ filter, onFilter, onQuote }) {
         <p className="dealDisclaimer">Offers depend on availability and eligibility. Amy will confirm the current price and terms before booking.</p>
         {creditedPhotos.length > 0 && <details className="photoCredits">
           <summary>Photo credits</summary>
-          <p>These photos show representative ships and have been cropped and resized.</p>
+          <p>Photos show examples of destinations and experiences. Itineraries vary. Photos have been cropped and resized; the Castaway Cay photo was also color adjusted.</p>
           <ul>
             {creditedPhotos.map(({ credit, alt }) => <li key={credit.url}>
-              <a href={credit.url}>{alt}</a> by {credit.author} · <a href={`https://creativecommons.org/licenses/${credit.license}/4.0/`}>CC {credit.license.toUpperCase()} 4.0</a>
+              <a href={credit.url}>{alt}</a> by {credit.author} · <a href={`https://creativecommons.org/licenses/${credit.license}/${credit.version}/`}>CC {credit.license.toUpperCase()} {credit.version}</a>
             </li>)}
           </ul>
         </details>}

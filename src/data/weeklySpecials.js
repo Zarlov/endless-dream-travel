@@ -4,7 +4,7 @@ export const weeklySpecialsLastUpdated = "2026-12-08";
 export const weeklySpecials = [
   {
     id: "disney-cruise-parks", line: "Disney Cruise Line", category: "disney", tripType: "Disney cruise",
-    callout: "Best for families", visual: "disneyParks",
+    callout: "Best for families", visual: "disneyCruise",
     headline: "Cruise + Walt Disney World tickets",
     offer: "Get one park day on eligible 3-night cruises or two park days on eligible cruises of 4 nights or more.",
     travel: "Select Florida sailings · Apr–Sep 2027", bookBy: "2027-01-06",

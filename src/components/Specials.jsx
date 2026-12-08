@@ -1,13 +1,16 @@
 import { useState } from "react";
 import { getActiveSpecials, weeklySpecialsLastUpdated } from "../data/weeklySpecials.js";
+import disneyCruise from "../assets/specials/disney-wish.webp";
 import disneyParks from "../assets/specials/disney-world.png";
-import virgin from "../assets/brands/virgin.png";
+import virgin from "../assets/specials/scarlet-lady.webp";
 import explora from "../assets/specials/explora-journeys.webp";
-import royal from "../assets/brands/rccl.png";
+import royal from "../assets/specials/icon-of-the-seas.webp";
 import msc from "../assets/specials/msc-family-cruise.webp";
 import ama from "../assets/specials/amawaterways.jpg";
-import ncl from "../assets/brands/ncl.png";
-import viking from "../assets/brands/viking.png";
+import ncl from "../assets/specials/norwegian-prima.webp";
+import oceania from "../assets/specials/oceania-marina.webp";
+import viking from "../assets/specials/viking-star.webp";
+import holland from "../assets/specials/hal-rotterdam.webp";
 
 const filters = [
   ["all", "All offers"],
@@ -16,15 +19,22 @@ const filters = [
   ["river", "River cruises"],
   ["resort", "All-inclusive resorts"],
 ];
+const commons = "https://commons.wikimedia.org/wiki/File:";
+function shipPhoto(src, alt, author, file, license = "by-sa") {
+  return { src, alt, credit: { author, url: commons + file, license } };
+}
 const visuals = {
+  disneyCruise: shipPhoto(disneyCruise, "Disney Wish in Port Canaveral", "Larry D. Moore", "Wish_in_Port_Canaveral_2024.jpg", "by"),
   disneyParks: { src: disneyParks, alt: "Family enjoying Walt Disney World" },
-  virgin: { src: virgin, logo: true },
+  virgin: shipPhoto(virgin, "Virgin Voyages’ Scarlet Lady off Genoa", "Sidvics", "Virgin_Voyages_-_Scarlet_Lady_-_In_partenza_dal_porto_di_Genova_-_25_09_2020.jpg"),
   explora: { src: explora, alt: "A luxury ship sailing past a coastal city" },
-  royal: { src: royal, logo: true },
+  royal: shipPhoto(royal, "Royal Caribbean’s Icon of the Seas off Puerto Rico", "Corey Seeman", "Icon_of_the_Seas_Puerto_Rico_2025_(cropped).jpg"),
   msc: { src: msc, alt: "Travelers looking out at a cruise ship in the Caribbean" },
   ama: { src: ama, alt: "AmaWaterways river cruise ship" },
-  ncl: { src: ncl, logo: true },
-  viking: { src: viking, logo: true },
+  ncl: shipPhoto(ncl, "Norwegian Prima sailing through Amsterdam", "Chrissy85", "Norwegian_Prima_in_Amsterdam.jpg"),
+  oceania: shipPhoto(oceania, "Oceania’s Marina in Sète, France", "Christian Ferrer", "Marina_(ship,_2011),_S%C3%A8te_01.jpg", "by"),
+  viking: shipPhoto(viking, "Viking Star in Norway’s Geirangerfjord", "Tiraspolsky", "Cruise_ship_Viking_Star._Geirangerfjord._Norway.jpg"),
+  holland: shipPhoto(holland, "Holland America’s Rotterdam beside the Rotterdam skyline", "Ymblanter", "Rotterdam_Ship_at_Holland_America_Line_Terminal_1.jpg"),
 };
 const formatter = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 const dateLabel = (date) => formatter.format(new Date(`${date}T12:00:00Z`));
@@ -34,8 +44,8 @@ function DealCard({ deal, onQuote }) {
   const titleId = `deal-${deal.id}`;
   return (
     <article className="deal" aria-labelledby={titleId}>
-      <div className={`dealMedia${visual?.logo || !visual ? " logoOnly" : ""}`}>
-        {visual ? <img className={visual.logo ? "brandHero" : undefined} src={visual.src} alt={visual.alt ?? ""} loading="lazy" decoding="async" /> : <span className="textMark" aria-hidden="true">{deal.line}</span>}
+      <div className={`dealMedia${visual ? "" : " dealMediaPlain"}`}>
+        {visual && <img src={visual.src} alt={visual.alt} loading="lazy" decoding="async" />}
         <span className="number" aria-label={`Overall rank ${deal.rank}`}>#{deal.rank}</span>
       </div>
       <div className="dealBody">
@@ -62,6 +72,7 @@ export default function Specials({ filter, onFilter, onQuote }) {
   const active = getActiveSpecials();
   const filtered = filter === "all" ? active : active.filter(({ category }) => category === filter);
   const cards = showAll || filter !== "all" ? filtered : filtered.slice(0, 6);
+  const creditedPhotos = [...new Set(active.map(({ visual }) => visuals[visual]))].filter((visual) => visual?.credit);
 
   function selectCategory(category) {
     setShowAll(false);
@@ -86,6 +97,15 @@ export default function Specials({ filter, onFilter, onQuote }) {
         )}
         {filter === "all" && filtered.length > 6 && <button type="button" className="btn ghost moreDeals" aria-controls="ranked-deals" aria-expanded={showAll} onClick={() => setShowAll(!showAll)}>{showAll ? "Show top six offers" : `See all ${filtered.length} offers`}</button>}
         <p className="dealDisclaimer">Offers depend on availability and eligibility. Amy will confirm the current price and terms before booking.</p>
+        {creditedPhotos.length > 0 && <details className="photoCredits">
+          <summary>Photo credits</summary>
+          <p>These photos show representative ships and have been cropped and resized.</p>
+          <ul>
+            {creditedPhotos.map(({ credit, alt }) => <li key={credit.url}>
+              <a href={credit.url}>{alt}</a> by {credit.author} · <a href={`https://creativecommons.org/licenses/${credit.license}/4.0/`}>CC {credit.license.toUpperCase()} 4.0</a>
+            </li>)}
+          </ul>
+        </details>}
       </div>
     </section>
   );

@@ -1,6 +1,12 @@
 import { useState } from "react";
 import { getActiveSpecials, weeklySpecialsLastUpdated } from "../data/weeklySpecials.js";
 import { supplierLinks } from "../data/supplierLinks.js";
+import princess from "../assets/specials/princess-glacier-bay.webp";
+import beaches from "../assets/specials/beaches-resort.webp";
+import sandals from "../assets/specials/sandals-resort.webp";
+import princessLogo from "../assets/brands/princess.png";
+import beachesLogo from "../assets/brands/beaches.png";
+import sandalsLogo from "../assets/brands/sandals-logo.png";
 import disneyCruise from "../assets/specials/disney-castaway-cay.webp";
 import disneyParks from "../assets/specials/disney-world.png";
 import virgin from "../assets/specials/virgin-ibiza-sunset.webp";
@@ -36,6 +42,12 @@ function photo(src, alt, logo, author, file, license = "by-sa", version = "4.0")
   return { src, alt, logo, credit: { author, url: commons + file, license, version } };
 }
 const visuals = {
+  princess: {
+    src: princess, alt: "A day boat in front of Margerie Glacier in Alaska’s Glacier Bay", logo: princessLogo,
+    credit: { author: "National Park Service", url: commons + "Day_Boat_and_Margerie_Glacier_(2014)_(fc81cb1f-6a2e-4acd-804d-7e2abe5bca02).jpg", licenseLabel: "U.S. public domain", licenseUrl: "https://commons.wikimedia.org/wiki/Template:PD-USGov-NPS" },
+  },
+  beaches: { src: beaches, alt: "Illustrative family getaway at a tropical beach resort", logo: beachesLogo },
+  sandals: { src: sandals, alt: "Illustrative couples getaway at a tropical beachfront resort", logo: sandalsLogo },
   disneyCruise: photo(disneyCruise, "Families swimming at Disney’s Castaway Cay with Disney Magic in the distance", dclLogo, "Soprano For Now", "Castaway_Cay_beach.jpg", "by", "2.0"),
   disneyParks: { src: disneyParks, alt: "Family enjoying Walt Disney World", logo: parksLogo },
   virgin: photo(virgin, "Sunset over the water at Cala Comte, Ibiza", virginLogo, "AinaCE", "Sunset_Cala_Comte.JPG"),
@@ -128,7 +140,7 @@ export default function Specials({ filter, onFilter, onQuote }) {
           <p>Photos show examples of destinations and experiences. Itineraries vary. Photos have been cropped and resized; the Castaway Cay photo was also color adjusted.</p>
           <ul>
             {creditedPhotos.map(({ credit, alt }) => <li key={credit.url}>
-              <a href={credit.url}>{alt}</a> by {credit.author} · <a href={`https://creativecommons.org/licenses/${credit.license}/${credit.version}/`}>CC {credit.license.toUpperCase()} {credit.version}</a>
+              <a href={credit.url}>{alt}</a> by {credit.author} · <a href={credit.licenseUrl ?? `https://creativecommons.org/licenses/${credit.license}/${credit.version}/`}>{credit.licenseLabel ?? `CC ${credit.license.toUpperCase()} ${credit.version}`}</a>
             </li>)}
           </ul>
         </details>}

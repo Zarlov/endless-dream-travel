@@ -1,5 +1,4 @@
-import { useState } from "react";
-import { getActiveSpecials, weeklySpecialsLastUpdated } from "../data/weeklySpecials.js";
+import { getFeaturedSpecials, weeklySpecialsLastUpdated, daysUntil } from "../data/weeklySpecials.js";
 import { supplierLinks } from "../data/supplierLinks.js";
 import princess from "../assets/specials/princess-glacier-bay.webp";
 import beaches from "../assets/specials/beaches-resort.webp";
@@ -69,12 +68,14 @@ const visuals = {
 const formatter = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 const dateLabel = (date) => formatter.format(new Date(`${date}T12:00:00Z`));
 
-function DealCard({ deal, onQuote }) {
+export function DealCard({ deal, onQuote, dashboard = false, onArchive, onRestore }) {
   const visual = visuals[deal.visual];
   const supplierLink = supplierLinks.get(deal.line);
+  const closed = ["expired", "archived"].includes(deal.status);
+  const label = deal.status === "soon" ? (daysUntil(deal.bookBy) === 0 ? "Ends today" : `Ends in ${daysUntil(deal.bookBy)} days`) : ({ active: "Available", open: "While available", expired: "Expired", archived: "Archived" })[deal.status];
   const titleId = `deal-${deal.id}`;
   return (
-    <article className="deal" aria-labelledby={titleId}>
+    <article className={`deal${closed ? " dealClosed" : ""}`} aria-labelledby={titleId}>
       <div className={`dealMedia${visual ? "" : " dealMediaPlain"}`}>
         {visual && <img className="dealPhoto" src={visual.src} alt={visual.alt} loading="lazy" decoding="async" />}
         {visual?.logo && (
@@ -83,7 +84,7 @@ function DealCard({ deal, onQuote }) {
             {visual.logoLabel && <span>{visual.logoLabel}</span>}
           </span>
         )}
-        <span className="number" aria-label={`Overall rank ${deal.rank}`}>#{deal.rank}</span>
+        {dashboard && <span className={`offerStatus ${deal.status}`}>{label}</span>}
       </div>
       <div className="dealBody">
         <div className="dealMeta"><span>{deal.line}</span><span className="callout">{deal.callout}</span></div>
@@ -92,28 +93,29 @@ function DealCard({ deal, onQuote }) {
         <dl className="facts">
           <div><dt>Travel</dt><dd>{deal.travel}</dd></div>
           <div><dt>Book by</dt><dd>{deal.bookBy ? <time dateTime={deal.bookBy}>{dateLabel(deal.bookBy)}</time> : "While available"}</dd></div>
+          {dashboard && <><div><dt>Destination</dt><dd>{deal.destinations?.join(", ") || "Varies by sailing"}</dd></div><div><dt>Fare / pp</dt><dd>{Number.isFinite(deal.fromPrice) ? `From ${deal.fromPrice.toLocaleString("en-US")}` : "Request quote"}</dd></div></>}
         </dl>
         <details className="terms">
           <summary>Offer details</summary>
           <p>{deal.terms}</p>
+          {deal.priceNote && dashboard && <p>{deal.priceNote}</p>}
           <a className="textLink" href={deal.sourceUrl} target="_blank" rel="noopener noreferrer">View supplier terms<span className="sr-only"> (new tab)</span></a>
         </details>
-        {supplierLink && <a className="textLink dealPartner" href={supplierLink.href} target="_blank" rel="noopener noreferrer">{supplierLink.label}<span className="sr-only"> (new tab)</span></a>}
-        <a href="#contact" className="btn dealAction" onClick={() => onQuote(deal)} aria-label={`Ask Amy about ${deal.line}: ${deal.headline}`}>Ask Amy about this deal</a>
+        {!closed && supplierLink && <a className="textLink dealPartner" href={supplierLink.href} target="_blank" rel="noopener noreferrer">{supplierLink.label}<span className="sr-only"> (new tab)</span></a>}
+        {closed ? <p className="closedNote">Not available for booking.</p> : <a href="#contact" className="btn dealAction" onClick={() => onQuote(deal)} aria-label={`Ask Amy about ${deal.line}: ${deal.headline}`}>Ask Amy about this deal</a>}
+        {onArchive && deal.status === "expired" && <button className="btn ghost" type="button" onClick={() => onArchive(deal.id)}>Archive offer locally</button>}
+        {onRestore && deal.status === "archived" && !deal.archived && <button className="btn ghost" type="button" onClick={() => onRestore(deal.id)}>Remove local archive mark</button>}
       </div>
     </article>
   );
 }
 
 export default function Specials({ filter, onFilter, onQuote }) {
-  const [showAll, setShowAll] = useState(false);
-  const active = getActiveSpecials();
+  const active = getFeaturedSpecials();
   const filtered = filter === "all" ? active : active.filter(({ category }) => category === filter);
-  const cards = showAll || filter !== "all" ? filtered : filtered.slice(0, 6);
-  const creditedPhotos = [...new Set(active.map(({ visual }) => visuals[visual]))].filter((visual) => visual?.credit);
+  const cards = filtered.slice(0, 6);
 
   function selectCategory(category) {
-    setShowAll(false);
     onFilter(category);
   }
 
@@ -133,9 +135,17 @@ export default function Specials({ filter, onFilter, onQuote }) {
         ) : (
           <div className="emptyDeals"><p>{active.length ? "No featured offers in this category right now." : "We’re checking the next round of offers."} Amy can help you find current options.</p><a href="#contact" className="textLink">Ask Amy what’s available</a></div>
         )}
-        {filter === "all" && filtered.length > 6 && <button type="button" className="btn ghost moreDeals" aria-controls="ranked-deals" aria-expanded={showAll} onClick={() => setShowAll(!showAll)}>{showAll ? "Show top six offers" : `See all ${filtered.length} offers`}</button>}
+        <a className="btn accent moreDeals" href={filter === "all" ? "/specials/" : `/specials/?category=${filter}`}>Explore all travel specials</a>
         <p className="dealDisclaimer">Offers depend on availability and eligibility. Amy will confirm the current price and terms before booking.</p>
-        {creditedPhotos.length > 0 && <details className="photoCredits">
+        <PhotoCredits offers={cards} />
+      </div>
+    </section>
+  );
+}
+
+export function PhotoCredits({ offers }) {
+  const creditedPhotos = [...new Set(offers.map(({ visual }) => visuals[visual]))].filter((visual) => visual?.credit);
+  return (creditedPhotos.length > 0 && <details className="photoCredits">
           <summary>Photo credits</summary>
           <p>Photos show examples of destinations and experiences. Itineraries vary. Photos have been cropped and resized; the Castaway Cay photo was also color adjusted.</p>
           <ul>
@@ -143,8 +153,5 @@ export default function Specials({ filter, onFilter, onQuote }) {
               <a href={credit.url}>{alt}</a> by {credit.author} · <a href={credit.licenseUrl ?? `https://creativecommons.org/licenses/${credit.license}/${credit.version}/`}>{credit.licenseLabel ?? `CC ${credit.license.toUpperCase()} ${credit.version}`}</a>
             </li>)}
           </ul>
-        </details>}
-      </div>
-    </section>
-  );
+        </details>);
 }

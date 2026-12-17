@@ -1,0 +1,23 @@
+name: Review website build
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: node tests/specials.test.mjs
+      - run: npm run build
+      - run: test -f dist/index.html && test -f dist/specials/index.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: website-review-build
+          path: dist

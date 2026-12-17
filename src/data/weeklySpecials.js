@@ -1,9 +1,12 @@
 // Display order is the editorial ranking. Update this file and the review
-// date together after checking supplier terms; leave flash sales off the site.
-export const weeklySpecialsLastUpdated = "2026-12-15";
+// date together after checking supplier terms. Dashboard-only offers use featured: false.
+// Keep historical offers with archived: true; expired offers are automatically excluded.
+// fromPrice is a supplier-advertised starting fare per person, never a total quote.
+export const weeklySpecialsLastUpdated = "2026-12-16";
 export const weeklySpecials = [
   {
     id: "princess-wave", line: "Princess Cruises", category: "ocean", tripType: "Ocean cruise",
+    destinations: ["Alaska","Europe","Caribbean"], travelStart: null, travelEnd: null,
     callout: "Top overall pick", visual: "princess",
     headline: "Up to 40% off + half-price deposits",
     offer: "Select cruises include fare-free third and fourth guests. Eligible 6–8-day balcony bookings receive $100 in instant fare savings per cabin for two guests.",
@@ -13,6 +16,7 @@ export const weeklySpecials = [
   },
   {
     id: "beaches-gift", line: "Beaches Resorts", category: "resort", tripType: "All-inclusive resort",
+    destinations: ["Caribbean"], travelStart: "2026-12-08", travelEnd: "2029-12-31",
     callout: "Best family resort", visual: "beaches",
     headline: "Up to $1,000 in room savings",
     offer: "A qualifying 5-night Turks & Caicos stay receives $750 room credit, $350 or $500 airfare credit on eligible dates, and $200 in resort vouchers.",
@@ -22,6 +26,7 @@ export const weeklySpecials = [
   },
   {
     id: "disney-cruise-parks", line: "Disney Cruise Line", category: "disney", tripType: "Disney cruise",
+    destinations: ["Caribbean","Bahamas","Florida"], travelStart: "2027-04-01", travelEnd: "2027-09-30",
     callout: "Best for families", visual: "disneyCruise",
     headline: "Cruise + Walt Disney World tickets",
     offer: "Get one park day on eligible 3-night cruises or two park days on eligible cruises of 4 nights or more.",
@@ -31,6 +36,7 @@ export const weeklySpecials = [
   },
   {
     id: "sandals-gift", line: "Sandals Resorts", category: "resort", tripType: "All-inclusive resort",
+    destinations: ["Caribbean"], travelStart: "2026-12-08", travelEnd: "2029-12-31",
     callout: "Best romantic escape", visual: "sandals",
     headline: "Up to $1,500 in room savings",
     offer: "Seven nights at select resorts can include $1,000 in room credit and $750 toward airfare, plus $200 in resort vouchers.",
@@ -40,6 +46,7 @@ export const weeklySpecials = [
   },
   {
     id: "virgin-wave", line: "Virgin Voyages", category: "ocean", tripType: "Ocean cruise",
+    destinations: ["Caribbean","Europe","Transatlantic"], travelStart: null, travelEnd: "2029-04-14",
     callout: "Best for couples", visual: "virgin",
     headline: "80% off the second guest’s fare",
     offer: "An eligible 6–9-night Sea Terrace balcony also gets $200 in drinks credit per cabin.",
@@ -49,6 +56,7 @@ export const weeklySpecials = [
   },
   {
     id: "msc-holiday", line: "MSC Cruises", category: "ocean", tripType: "Ocean cruise",
+    destinations: ["Caribbean","Bahamas","Europe"], travelStart: null, travelEnd: null,
     callout: "Family cruise pick", visual: "msc",
     headline: "Up to 30% off + kids sail fare-free",
     offer: "The discount applies to guests 1 and 2. Eligible children age 17 and under can sail fare-free as the third or fourth guest.",
@@ -58,6 +66,7 @@ export const weeklySpecials = [
   },
   {
     id: "disney-world-spring", line: "Walt Disney World", category: "disney", tripType: "Disney vacation",
+    destinations: ["Florida"], travelStart: "2027-01-03", travelEnd: "2027-07-28",
     callout: "Spring & summer pick", visual: "disneyParks",
     headline: "Save on your resort stay and park tickets",
     offer: "Eligible Value resorts save up to $60 per night. Select other resorts reach $250 per night on qualifying dates.",
@@ -67,6 +76,7 @@ export const weeklySpecials = [
   },
   {
     id: "royal-family", line: "Royal Caribbean", category: "ocean", tripType: "Ocean cruise",
+    destinations: ["Caribbean","Bahamas","Alaska","Europe"], travelStart: "2026-12-09", travelEnd: null,
     callout: "Family cruise pick", visual: "royal",
     headline: "60% off the second guest’s fare",
     offer: "Guests 3 and 4 can also sail fare-free on eligible voyages of three nights or longer.",
@@ -76,6 +86,7 @@ export const weeklySpecials = [
   },
   {
     id: "ama-season", line: "AmaWaterways", category: "river", tripType: "River cruise",
+    destinations: ["Europe","Asia","Egypt","South America"], travelStart: "2026-01-01", travelEnd: "2028-12-31", fromPrice: 1739, priceNote: "Example advertised Rhine City Escapes fare per person, cruise-only, double occupancy, including port charges. Not available for every sailing or category.",
     callout: "Best river cruise", visual: "ama",
     headline: "Up to $2,500 off + a balcony upgrade",
     offer: "Eligible balconies get a one-category upgrade. Qualifying suites receive $250 onboard credit instead.",
@@ -85,6 +96,7 @@ export const weeklySpecials = [
   },
   {
     id: "explora-festive", line: "Explora Journeys", category: "ocean", tripType: "Ocean cruise",
+    destinations: ["Europe","Caribbean"], travelStart: null, travelEnd: null,
     callout: "Best luxury offer", visual: "explora",
     headline: "Up to 30% off with a 5% deposit",
     offer: "The flexible fare includes a reduced deposit and standard cancellation terms on eligible journeys.",
@@ -94,6 +106,7 @@ export const weeklySpecials = [
   },
   {
     id: "viking-holiday", line: "Viking", category: "ocean", tripType: "Ocean cruise",
+    destinations: ["Europe","Caribbean","Asia"], travelStart: "2026-01-01", travelEnd: "2029-12-31",
     callout: "Ocean & air savings", visual: "viking",
     headline: "Up to $6,000 in savings per couple",
     offer: "Some ocean itineraries include airfare offers or a $25 deposit per person.",
@@ -103,6 +116,7 @@ export const weeklySpecials = [
   },
   {
     id: "oceania-holiday", line: "Oceania Cruises", category: "ocean", tripType: "Ocean cruise",
+    destinations: ["Europe","Caribbean","Asia"], travelStart: "2027-01-01", travelEnd: "2027-12-31",
     callout: "Luxury fare pick", visual: "oceania",
     headline: "Up to 50% off select voyages",
     offer: "Explore select 2027 sailings and choose wine and beer or shore-excursion credit on qualifying bookings.",
@@ -110,13 +124,117 @@ export const weeklySpecials = [
     terms: "New bookings only; available in select cabin categories. Use code HOBF. The excursion benefit varies by voyage length and is separate from the fare discount.",
     sourceUrl: "https://www.oceaniacruises.com/special-offers/holiday-sale",
   },
+  {
+    "id": "ncl-dec-50",
+    "line": "Norwegian Cruise Line",
+    "category": "ocean",
+    "tripType": "Ocean cruise",
+    "callout": "All cabin categories",
+    "visual": "ncl",
+    "headline": "50% off cruise fares",
+    "offer": "Eligible new reservations across cabin categories, including The Haven.",
+    "travel": "Open-for-sale sailings",
+    "bookBy": "2026-12-21",
+    "terms": "The U.S. cruise fare includes taxes, fees and port expenses; onboard service charges and optional packages are extra. Offer subject to availability and supplier booking terms.",
+    "sourceUrl": "https://www.ncl.com/cruise-deals/promotion-terms",
+    "destinations": [
+      "Worldwide"
+    ],
+    "travelStart": null,
+    "travelEnd": null,
+    "featured": false,
+    "verifiedOn": "2026-12-16"
+  },
+  {
+    "id": "disney-adventure-50",
+    "line": "Disney Cruise Line",
+    "category": "disney",
+    "tripType": "Disney cruise",
+    "callout": "Family cruise",
+    "visual": "disneyCruise",
+    "headline": "50% off guests 3 and 4 on Disney Adventure",
+    "offer": "Eligible Singapore voyages for two full-fare guests sharing a cabin with guests three and four.",
+    "travel": "Select Singapore sailings · Jan 4–Dec 16, 2027",
+    "bookBy": "2026-12-20",
+    "terms": "Categories 05A–11A. Concierge and suites are excluded. Blackout dates, capacity limitations and taxes, fees, port expenses, gratuities and excursions apply. Photo represents Disney Cruise Line, not Disney Adventure.",
+    "sourceUrl": "https://disneycruise.disney.go.com/special-offers/",
+    "destinations": [
+      "Asia"
+    ],
+    "travelStart": "2027-01-04",
+    "travelEnd": "2027-12-16",
+    "featured": false,
+    "verifiedOn": "2026-12-16"
+  },
+  {
+    "id": "msc-voyagers-seashore-jan7",
+    "line": "MSC Cruises",
+    "category": "ocean",
+    "tripType": "Ocean cruise",
+    "callout": "Voyagers Club member fare",
+    "visual": "msc",
+    "headline": "Member flash fare: MSC Seashore Bahamas",
+    "offer": "Example Voyagers Club member fare for a three-night Port Canaveral sailing to Nassau and Ocean Cay.",
+    "travel": "Jan 7, 2027 · 3 nights",
+    "bookBy": null,
+    "availableThrough": "2027-01-07",
+    "terms": "Member eligibility applies. Example starting fare per person includes taxes and fees. Availability and pricing change; the supplier did not specify a booking deadline.",
+    "sourceUrl": "https://www.msccruisesusa.com/msc-voyagers-club/voyagers-exclusives?departureDateFrom=21-05-2026&departureDateTo=20-11-2027&page=1&sort=date-soon",
+    "destinations": [
+      "Bahamas"
+    ],
+    "travelStart": "2027-01-07",
+    "travelEnd": "2027-01-07",
+    "fromPrice": 180,
+    "priceNote": "Advertised member starting fare per person, taxes and fees included; not a current confirmed quote.",
+    "featured": false,
+    "verifiedOn": "2026-12-16"
+  },
+  {
+    "id": "royal-dec-flash-archive",
+    "line": "Royal Caribbean",
+    "category": "ocean",
+    "tripType": "Ocean cruise",
+    "callout": "Historical offer",
+    "visual": "royal",
+    "headline": "Up to $800 instant savings",
+    "offer": "Historical flash promotion; maximum depended on cabin category.",
+    "travel": "Select 6+ night sailings through Dec 2027",
+    "bookBy": "2026-12-10",
+    "terms": "Booking window closed Dec 10. Archived for review only. No booking or quote action.",
+    "sourceUrl": "https://www.expediacruises.com/en-US/Corporate/Deals?name=Royal+Caribbean+International",
+    "destinations": [
+      "Caribbean",
+      "Bahamas",
+      "Europe"
+    ],
+    "travelStart": "2026-12-09",
+    "travelEnd": "2027-12-09",
+    "featured": false,
+    "archived": true
+  },
 ];
 
-export function getActiveSpecials(date = new Date()) {
+export function localDay(date = new Date()) {
   const parts = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(date);
   const { year, month, day } = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
-  const localDay = `${year}-${month}-${day}`;
-  return weeklySpecials
-    .filter(({ bookBy, availableThrough }) => localDay <= (bookBy ?? availableThrough))
-    .map((offer, index) => ({ ...offer, rank: index + 1 }));
+  return `${year}-${month}-${day}`;
+}
+export function daysUntil(date, now = new Date()) {
+  return date ? Math.round((Date.parse(date) - Date.parse(localDay(now))) / 86400000) : null;
+}
+export function promotionStatus(offer, now = new Date()) {
+  if (offer.archived) return "archived";
+  if (offer.bookBy && daysUntil(offer.bookBy, now) < 0 || offer.availableThrough && daysUntil(offer.availableThrough, now) < 0 || offer.travelEnd && daysUntil(offer.travelEnd, now) < 0) return "expired";
+  if (!offer.bookBy) return "open";
+  return daysUntil(offer.bookBy, now) <= 7 ? "soon" : "active";
+}
+export function getSpecials(now = new Date()) {
+  return weeklySpecials.map((offer, index) => ({ ...offer, rank: index + 1, status: promotionStatus(offer, now) }));
+}
+export function getActiveSpecials(now = new Date()) {
+  return getSpecials(now).filter(offer => !["expired", "archived"].includes(offer.status));
+}
+export function getFeaturedSpecials(now = new Date()) {
+  return getActiveSpecials(now).filter(offer => offer.featured !== false).map((offer, index) => ({ ...offer, rank: index + 1 }));
 }

@@ -2,7 +2,7 @@
 // date together after checking supplier terms. Dashboard-only offers use featured: false.
 // Keep historical offers with archived: true; expired offers are automatically excluded.
 // fromPrice is a supplier-advertised starting fare per person, never a total quote.
-export const weeklySpecialsLastUpdated = "2026-12-16";
+export const weeklySpecialsLastUpdated = "2026-12-18";
 export const weeklySpecials = [
   {
     id: "princess-wave", line: "Princess Cruises", category: "ocean", tripType: "Ocean cruise",
@@ -11,7 +11,8 @@ export const weeklySpecials = [
     headline: "Up to 40% off + half-price deposits",
     offer: "Select cruises include fare-free third and fourth guests. Eligible 6–8-day balcony bookings receive $100 in instant fare savings per cabin for two guests.",
     travel: "Select voyages · Alaska, Europe, Caribbean & more", bookBy: "2027-02-16",
-    terms: "Come Aboard Sale. Fare discount is based on launch fare for guests 1 and 2; taxes and required fees apply to all guests. The advertised $400 instant savings applies to two guests in a 13–17-day mini-suite or suite. Reduced deposits exclude full suites, World Cruises, sailings of 45 days or more and bookings where final payment is due. Select voyages and cabin inventory only.",
+    terms: "Come Aboard Sale. Fare discount is based on launch fare for guests 1 and 2; taxes and required fees apply to all guests. The advertised $400 instant savings applies to two guests in a 13–17-day mini-suite or suite. Reduced deposits exclude full suites, World Cruises, sailings of 45 days or more and bookings where final payment is due. North American residents age 21+; select voyages and cabin inventory only. Combinability is limited to listed offers.",
+    verifiedOn: "2026-12-18",
     sourceUrl: "https://www.princess.com/cruise-deals-promotions/limited-time-offer",
   },
   {
@@ -22,6 +23,7 @@ export const weeklySpecials = [
     offer: "A qualifying 5-night Turks & Caicos stay receives $750 room credit, $350 or $500 airfare credit on eligible dates, and $200 in resort vouchers.",
     travel: "Room savings through Dec 31, 2029 · air on select 2026–27 dates", bookBy: "2026-12-28",
     terms: "Gift the Caribbean sale, for new bookings. The $1,000 room credit and up to $750 airfare credit require at least seven nights in Turks & Caicos; Negril has different amounts. Airfare and resort vouchers require five paid nights. Air credit applies to select dates Dec 8, 2026–May 25, 2027 or Aug 27–Nov 19, 2027, with flights booked through Beaches for two adults with paid tickets. Resort vouchers are for eligible in-resort purchases through December 20, 2029, not cash. Blackouts apply; register within 72 hours for resort credit.",
+    verifiedOn: "2026-12-18",
     sourceUrl: "https://www.beaches.com/gift-the-caribbean-registration/",
   },
   {
@@ -31,7 +33,8 @@ export const weeklySpecials = [
     headline: "Cruise + Walt Disney World tickets",
     offer: "Get one park day on eligible 3-night cruises or two park days on eligible cruises of 4 nights or more.",
     travel: "Select Florida sailings · Apr–Sep 2027", bookBy: "2027-01-06",
-    terms: "For guests ages 3 and older. One park per day; park reservations required. Tickets expire September 30, 2027. Concierge and suites are excluded. Cannot combine with other offers.",
+    terms: "For guests ages 3 and older in categories 04A–11C on eligible new or existing reservations. One park per day; advance park reservations required. Tickets expire September 30, 2027. Taxes, fees, port expenses, gratuities and excursions are extra. Concierge and suites are excluded. Cannot combine with other offers.",
+    verifiedOn: "2026-12-18",
     sourceUrl: "https://disneycruise.disney.go.com/special-offers/ticket-offer/",
   },
   {
@@ -42,16 +45,18 @@ export const weeklySpecials = [
     offer: "Seven nights at select resorts can include $1,000 in room credit and $750 toward airfare, plus $200 in resort vouchers.",
     travel: "Room savings through Dec 31, 2029 · air Jan–Nov 2027", bookBy: "2026-12-28",
     terms: "Gift the Caribbean sale. Maximum room credit requires at least ten nights at eligible resorts; airfare varies by resort and travel dates. Air credit and resort vouchers require five paid nights; flights must be booked through Sandals for two adults with paid tickets. Resort vouchers apply to eligible in-resort purchases through December 25, 2029 and have no cash value. New bookings, blackout dates, and 72-hour resort-credit registration apply.",
+    verifiedOn: "2026-12-18",
     sourceUrl: "https://www.sandals.com/gift-the-caribbean-registration/",
   },
   {
     id: "virgin-wave", line: "Virgin Voyages", category: "ocean", tripType: "Ocean cruise",
-    destinations: ["Caribbean","Europe","Transatlantic"], travelStart: null, travelEnd: "2029-04-14",
+    destinations: ["Caribbean","Europe","Transatlantic"], travelStart: null, travelEnd: null,
     callout: "Best for couples", visual: "virgin",
     headline: "80% off the second guest’s fare",
     offer: "An eligible 6–9-night Sea Terrace balcony also gets $200 in drinks credit per cabin.",
-    travel: "Select sailings · through Apr 14, 2029", bookBy: "2027-01-28",
-    terms: "The fare discount applies to eligible cabins with two guests sharing. The drinks credit has separate cabin rules and cannot be redeemed for cash. The $600 drinks credit applies to eligible RockStar suites on cruises of 14 nights or more. Mega RockStar and Lock-It-In cabins do not receive the drinks credit.",
+    travel: "Eligible open-for-sale sailings", bookBy: "2027-01-28",
+    terms: "Adults 18+ only. Eligible Sea Terrace, Sea View and Insider cabins with two guests sharing receive the fare discount; suites and solo cabins are excluded. Drinks credit on eligible voyages of 4+ nights is noncash. The $600 drinks credit applies to eligible RockStar suites on cruises of 14+ nights; Mega RockStar and Lock-It-In cabins are excluded from drinks credit. Charter voyages excluded. Book by 11:59 p.m. ET.",
+    verifiedOn: "2026-12-18",
     sourceUrl: "https://www.virginvoyages.com/cruise-deals/most-inclusive-cruise-deal-offer",
   },
   {
@@ -61,7 +66,8 @@ export const weeklySpecials = [
     headline: "Up to 30% off + kids sail fare-free",
     offer: "The discount applies to guests 1 and 2. Eligible children age 17 and under can sail fare-free as the third or fourth guest.",
     travel: "Select voyages · including 2027", bookBy: "2026-12-28",
-    terms: "New U.S. bookings only; taxes and fees apply. Yacht Club is excluded from Kids Sail Free. A separate eligible drinks and Wi-Fi rate offers $150 in onboard credit for 5–9-night balconies or up to $1,000 for a 10+ night Yacht Club sailing on eligible departures through December 31, 2028. Credit is nonrefundable and not cash. Ask Amy to compare the two rates.",
+    terms: "New U.S. resident bookings, double occupancy, select inventory. Government taxes and fees are included in advertised fares but still apply to fare-free children. Yacht Club is excluded from Kids Sail Free. No groups; combination restrictions apply. A separate eligible drinks and Wi-Fi rate offers $150 in onboard credit for 5–9-night balconies or up to $1,000 for a 10+ night Yacht Club sailing on eligible departures through December 31, 2028. Credit is nonrefundable and not cash. Ask Amy to compare the two rates.",
+    verifiedOn: "2026-12-18",
     sourceUrl: "https://www.msccruisesusa.com/deals/promo-terms-and-conditions",
   },
   {
@@ -72,6 +78,7 @@ export const weeklySpecials = [
     offer: "Eligible Value resorts save up to $60 per night. Select other resorts reach $250 per night on qualifying dates.",
     travel: "Select stays · Jan 3–Jul 28, 2027", bookBy: null, availableThrough: "2027-07-28",
     terms: "Minimum four hotel nights and four ticket days. The $250 nightly maximum applies at select resorts from February 28. All guests in the room must be on the same package. Limited inventory; Disney does not publish a fixed booking deadline.",
+    verifiedOn: "2026-12-18",
     sourceUrl: "https://disneyworld.disney.go.com/special-offers/spring-2027-package-offer/",
   },
   {
@@ -82,16 +89,18 @@ export const weeklySpecials = [
     offer: "Guests 3 and 4 can also sail fare-free on eligible voyages of three nights or longer.",
     travel: "Select departures · Dec 9, 2026 onward", bookBy: "2027-01-04",
     terms: "Taxes, fees and port expenses still apply. Many holiday, spring break, summer and Alaska cruisetour dates are excluded from the free fares.",
+    verifiedOn: "2026-12-18",
     sourceUrl: "https://www.royalcaribbean.com/terms-and-conditions/promotions",
   },
   {
     id: "ama-season", line: "AmaWaterways", category: "river", tripType: "River cruise",
-    destinations: ["Europe","Asia","Egypt","South America"], travelStart: "2026-01-01", travelEnd: "2028-12-31", fromPrice: 1739, priceNote: "Example advertised Rhine City Escapes fare per person, cruise-only, double occupancy, including port charges. Not available for every sailing or category.",
+    destinations: ["Europe","Asia","Egypt","South America"], travelStart: "2026-01-01", travelEnd: "2028-12-31", fromPrice: null, priceNote: null,
     callout: "Best river cruise", visual: "ama",
     headline: "Up to $2,500 off + a balcony upgrade",
     offer: "Eligible balconies get a one-category upgrade. Qualifying suites receive $250 onboard credit instead.",
     travel: "Select river cruises · 2026–28", bookBy: "2026-12-31",
-    terms: "Savings are per cabin at double occupancy. Select departures in Europe, the Mekong, Egypt and Colombia. Upgrades depend on availability and do not apply to suites.",
+    terms: "Savings are per cabin at double occupancy, new eligible reservations on select departures in Europe, the Mekong, Egypt and Colombia. Entry-level cruise-only fares include port charges; airfare is separate. Upgrades depend on availability and do not apply to suites. Suite credit is onboard spending, not cash. Limited combinability, including eligible AirPlus and loyalty benefits.",
+    verifiedOn: "2026-12-18",
     sourceUrl: "https://www.amawaterways.com/offers/save",
   },
   {
@@ -102,6 +111,7 @@ export const weeklySpecials = [
     offer: "The flexible fare includes a reduced deposit and standard cancellation terms on eligible journeys.",
     travel: "Select voyages · including 2027–28", bookBy: "2027-01-05",
     terms: "The separate up-to-40% offer requires payment in full at booking and cannot be refunded or changed. Available for new bookings on eligible voyages. Monaco Grand Prix fares are excluded.",
+    verifiedOn: "2026-12-18",
     sourceUrl: "https://explorajourneys.com/us/en/info/special-offers/exclusive-invitation",
   },
   {
@@ -112,6 +122,7 @@ export const weeklySpecials = [
     offer: "Some ocean itineraries include airfare offers or a $25 deposit per person.",
     travel: "Select ocean voyages · 2026–29", bookBy: "2026-12-31",
     terms: "The maximum applies to specific voyages and cabin categories. Air offers vary by gateway. For trips of up to 35 days, the $25 deposit applies to departures from May 2027; longer trips qualify from July 2027. World Cruises are excluded. Early final payment may apply.",
+    verifiedOn: "2026-12-18",
     sourceUrl: "https://www.vikingcruises.com/oceans/promotions.html",
   },
   {
@@ -121,8 +132,9 @@ export const weeklySpecials = [
     headline: "Up to 50% off select voyages",
     offer: "Explore select 2027 sailings and choose wine and beer or shore-excursion credit on qualifying bookings.",
     travel: "Select voyages · 2027", bookBy: "2026-12-27",
-    terms: "New bookings only; available in select cabin categories. Use code HOBF. The excursion benefit varies by voyage length and is separate from the fare discount.",
-    sourceUrl: "https://www.oceaniacruises.com/special-offers/holiday-sale",
+    terms: "New U.S./Canadian bookings in select cabin categories at double occupancy. Use code HOBF. Guests in the same cabin must choose the same amenity; guests 3 and 4 are excluded. Excursion credit varies by voyage length and is separate from the fare discount. Government taxes, fees and standard staff gratuities are included; optional charges are extra.",
+    verifiedOn: "2026-12-18",
+    sourceUrl: "https://www.oceaniacruises.com/legal/promotion-terms",
   },
   {
     "id": "ncl-dec-50",
@@ -143,7 +155,7 @@ export const weeklySpecials = [
     "travelStart": null,
     "travelEnd": null,
     "featured": false,
-    "verifiedOn": "2026-12-16"
+    "verifiedOn": "2026-12-18"
   },
   {
     "id": "disney-adventure-50",
@@ -156,15 +168,26 @@ export const weeklySpecials = [
     "offer": "Eligible Singapore voyages for two full-fare guests sharing a cabin with guests three and four.",
     "travel": "Select Singapore sailings · Jan 4–Dec 16, 2027",
     "bookBy": "2026-12-20",
-    "terms": "Categories 05A–11A. Concierge and suites are excluded. Blackout dates, capacity limitations and taxes, fees, port expenses, gratuities and excursions apply. Photo represents Disney Cruise Line, not Disney Adventure.",
-    "sourceUrl": "https://disneycruise.disney.go.com/special-offers/",
+    "terms": "Categories 05A–11A only; Concierge and suites excluded. Feb 4, Feb 8, Mar 8 and Mar 22, 2027 are blacked out. Taxes, fees, port expenses, gratuities and excursions are extra. Cannot combine with other offers. Limited inventory; ask Amy to confirm eligibility. Photo represents Disney Cruise Line, not Disney Adventure.",
+    "sourceUrl": "https://disneycruise.disney.go.com/en-ca/special-offers/buy-2-get-2-half-off/",
     "destinations": [
       "Asia"
     ],
     "travelStart": "2027-01-04",
     "travelEnd": "2027-12-16",
     "featured": false,
-    "verifiedOn": "2026-12-16"
+    "verifiedOn": "2026-12-18"
+  },
+  {
+    id: "msc-grand-voyages-2026-12-18", line: "MSC Cruises", category: "ocean", tripType: "Ocean cruise",
+    destinations: ["Worldwide"], travelStart: null, travelEnd: null,
+    callout: "Long voyage savings", visual: "msc",
+    headline: "Up to $1,000 off Grand Voyages",
+    offer: "Select 13+ night journeys offer per-cabin fare savings for two. Eligible solo travelers can save 50% on the single supplement, not the full fare.",
+    travel: "Select worldwide Grand Voyages · 13+ nights", bookBy: "2027-03-01",
+    terms: "New U.S. resident bookings only, capacity-controlled; government taxes and fees included. Maximum fare savings are per cabin at double occupancy; Yacht Club excluded from fare discount. The eligible Premium Extra Drink Package rate offers $100 inside/oceanview, $200 balcony/suite or $250 Yacht Club onboard credit per cabin, noncash. Deposit $199 per adult for 13–14 nights or $300 for 15+ nights. No groups; combinable with standard Voyagers Club 5% discount for Classic and higher. Ask Amy to confirm specific sailings and category pricing.",
+    sourceUrl: "https://www.msccruisesusa.com/deals/promo-terms-and-conditions",
+    featured: false, verifiedOn: "2026-12-18",
   },
   {
     "id": "msc-voyagers-seashore-jan7",
@@ -178,15 +201,16 @@ export const weeklySpecials = [
     "travel": "Jan 7, 2027 · 3 nights",
     "bookBy": null,
     "availableThrough": "2027-01-07",
-    "terms": "Member eligibility applies. Example starting fare per person includes taxes and fees. Availability and pricing change; the supplier did not specify a booking deadline.",
+    "terms": "Archived December 18, 2026: the previously advertised $180 member fare, applicable cabin and membership inventory could not be reconfirmed. Ask Amy for current pricing.",
     "sourceUrl": "https://www.msccruisesusa.com/msc-voyagers-club/voyagers-exclusives?departureDateFrom=21-05-2026&departureDateTo=20-11-2027&page=1&sort=date-soon",
     "destinations": [
       "Bahamas"
     ],
     "travelStart": "2027-01-07",
     "travelEnd": "2027-01-07",
-    "fromPrice": 180,
-    "priceNote": "Advertised member starting fare per person, taxes and fees included; not a current confirmed quote.",
+    "fromPrice": null,
+    "priceNote": null,
+    "archived": true,
     "featured": false,
     "verifiedOn": "2026-12-16"
   },

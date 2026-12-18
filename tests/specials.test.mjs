@@ -1,28 +1,54 @@
 import assert from "node:assert/strict";
-import { getSpecials, getActiveSpecials, getFeaturedSpecials, promotionStatus, weeklySpecials } from "../src/data/weeklySpecials.js";
+import { getSpecials, getActiveSpecials, getFeaturedSpecials, promotionStatus, weeklySpecials, weeklySpecialsLastUpdated } from "../src/data/weeklySpecials.js";
 import { filterSpecials } from "../src/data/specialsFilters.js";
 import { supplierLinks } from "../src/data/supplierLinks.js";
-const now = new Date("2026-12-16T15:00:00Z");
-const all = getSpecials(now);
-const active = getActiveSpecials(now);
-assert.equal(new Set(weeklySpecials.map(x=>x.id)).size, weeklySpecials.length);
-assert.equal(all.length,16);
-assert.equal(active.length,15);
-assert.equal(getFeaturedSpecials(now).length,12);
-assert.deepEqual(getFeaturedSpecials(now).slice(0,6).map(x=>x.id),["princess-wave","beaches-gift","disney-cruise-parks","sandals-gift","virgin-wave","msc-holiday"]);
-assert.equal(filterSpecials(active,{line:"MSC Cruises"},now).length,2);
-assert.equal(filterSpecials(active,{budget:"500"},now)[0].id,"msc-voyagers-seashore-jan7");
-assert.equal(filterSpecials(active,{budget:"2000"},now).length,2);
-assert.equal(filterSpecials(active,{budget:"500",includeUnpriced:true},now).length,14);
-assert.equal(filterSpecials(active,{category:"ocean",line:"Disney Cruise Line"},now).length,2);
-assert.equal(filterSpecials(active,{destination:"Asia",search:"Disney Adventure"},now).length,1);
-assert.equal(filterSpecials(active,{from:"2028-01-01",line:"Disney Cruise Line"},now).length,0);
-assert.equal(filterSpecials(active,{from:"2027-05-01",to:"2027-04-01"},now).length,0);
-assert.equal(filterSpecials(active,{deadline:"7"},now).length,2);
+
+const reviewTime = new Date(weeklySpecialsLastUpdated + "T15:00:00Z");
+const all = getSpecials(reviewTime);
+const active = getActiveSpecials(reviewTime);
+const featured = getFeaturedSpecials(reviewTime);
+assert.equal(new Set(weeklySpecials.map(x => x.id)).size, weeklySpecials.length);
+assert.deepEqual(active.map(x => x.id), all.filter(x => !["expired", "archived"].includes(x.status)).map(x => x.id));
+assert.deepEqual(featured.map(x => x.id), active.filter(x => x.featured !== false).map(x => x.id));
+assert.deepEqual(featured.map(x => x.rank), featured.map((_, index) => index + 1));
+assert.deepEqual(featured.slice(0, 6).map(x => x.id), ["princess-wave", "beaches-gift", "disney-cruise-parks", "sandals-gift", "virgin-wave", "msc-holiday"]);
+assert(active.every(x => x.verifiedOn === weeklySpecialsLastUpdated && new URL(x.sourceUrl).protocol === "https:"));
+assert(active.every(x => !Number.isFinite(x.fromPrice) || x.fromPrice > 0 && x.priceNote));
+assert(active.some(x => x.id === "msc-grand-voyages-2026-12-18" && x.featured === false));
+assert(all.some(x => x.id === "msc-voyagers-seashore-jan7" && x.status === "archived"));
+assert.equal(active.find(x => x.id === "ama-season").fromPrice, null);
+
+// Deterministic fixture keeps filter coverage independent of supplier price/offer churn.
+const now = new Date("2026-12-18T15:00:00Z");
+const fixture = [
+  { id: "a", line: "MSC Cruises", category: "ocean", tripType: "Ocean cruise", destinations: ["Bahamas"], travelStart: "2027-01-07", travelEnd: "2027-01-07", fromPrice: 180, bookBy: null },
+  { id: "b", line: "AmaWaterways", category: "river", tripType: "River cruise", destinations: ["Europe"], travelStart: "2027-05-01", travelEnd: "2027-07-31", fromPrice: 1739, bookBy: "2026-12-31" },
+  { id: "c", line: "Disney Cruise Line", category: "disney", tripType: "Disney cruise", destinations: ["Asia"], headline: "Disney Adventure", travelStart: "2027-01-04", travelEnd: "2027-12-16", bookBy: "2026-12-20" },
+  { id: "d", line: "Disney Cruise Line", category: "disney", tripType: "Disney cruise", destinations: ["Florida"], travelStart: "2027-04-01", travelEnd: "2027-09-30", bookBy: "2027-01-06" },
+  { id: "e", line: "MSC Cruises", category: "ocean", tripType: "Ocean cruise", destinations: ["Worldwide"], travelStart: null, travelEnd: null, bookBy: "2026-12-21" },
+];
+const ids = (filters) => filterSpecials(fixture, filters, now).map(x => x.id);
+assert.deepEqual(ids({line:"MSC Cruises"}), ["a","e"]);
+assert.deepEqual(ids({budget:"500"}), ["a"]);
+assert.deepEqual(ids({budget:"2000"}), ["a","b"]);
+assert.deepEqual(ids({budget:"500",includeUnpriced:true}), ["a","c","d","e"]);
+assert.deepEqual(ids({budget:"quote"}), ["c","d","e"]);
+assert.deepEqual(ids({category:"ocean",line:"Disney Cruise Line"}), ["c","d"]);
+assert.deepEqual(ids({destination:"Asia",search:"Disney Adventure"}), ["c"]);
+assert.deepEqual(ids({destination:"Asia"}), ["c","e"]);
+assert.deepEqual(ids({from:"2028-01-01",line:"Disney Cruise Line"}), []);
+assert.deepEqual(ids({from:"2027-05-01",to:"2027-04-01"}), []);
+assert.deepEqual(ids({deadline:"7"}), ["c","e"]);
+assert.deepEqual(ids({deadline:"open"}), ["a"]);
+assert.deepEqual(ids({sort:"deadline"}), ["c","e","b","d","a"]);
+assert.deepEqual(ids({sort:"price"}), ["a","b","c","d","e"]);
+
 assert.equal(promotionStatus({bookBy:"2026-12-16"},new Date("2026-12-17T04:59:00Z")),"soon");
 assert.equal(promotionStatus({bookBy:"2026-12-16"},new Date("2026-12-17T05:00:00Z")),"expired");
 assert.equal(promotionStatus({bookBy:null,availableThrough:"2026-12-16"},new Date("2026-12-17T05:00:00Z")),"expired");
 assert.equal(promotionStatus({archived:true,bookBy:"2027-12-31"},now),"archived");
-assert(supplierLinks.get("AmaWaterways").href.includes("/agent/endlessdreamtravel"));
-assert(supplierLinks.get("Virgin Voyages").href.includes("agentId=140046"));
-console.log("Shared promotional data, featured order, all filters, local-date expiration, and approved supplier links passed.");
+assert.equal(promotionStatus({bookBy:null,travelEnd:"2026-12-17"},now),"expired");
+assert.equal(supplierLinks.size, 2);
+assert.equal(supplierLinks.get("AmaWaterways").href, "https://www.amawaterways.com/agent/endlessdreamtravel");
+assert.equal(supplierLinks.get("Virgin Voyages").href, "https://www.virginvoyages.com/book/voyage-planner/find-a-voyage?cabins=1&currencyCode=USD&agentId=140046&agencyId=31527&bookingChannel=FMLINK");
+console.log("Shared promotion data, featured order, all filters, local-date expiration, and approved supplier links passed.");

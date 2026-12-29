@@ -11,11 +11,16 @@ assert.equal(new Set(weeklySpecials.map(x => x.id)).size, weeklySpecials.length)
 assert.deepEqual(active.map(x => x.id), all.filter(x => !["expired", "archived"].includes(x.status)).map(x => x.id));
 assert.deepEqual(featured.map(x => x.id), active.filter(x => x.featured !== false).map(x => x.id));
 assert.deepEqual(featured.map(x => x.rank), featured.map((_, index) => index + 1));
-assert.deepEqual(featured.map(x => x.id), ["holland-start-journey-2026-12-17", "princess-wave", "virgin-wave", "disney-cruise-parks", "disney-world-spring", "royal-family"]);
+assert.deepEqual(featured.map(x => x.id), ["sandals-winter-blues-2026-12-29", "beaches-winter-blues-2026-12-29", "holland-start-journey-2026-12-17", "princess-wave", "virgin-wave", "disney-world-spring"]);
 assert(all.every(x => x.status !== "expired"), "Expired records are archived at review");
 assert(featured.every(x => !x.bookBy || (Date.parse(x.bookBy) - Date.parse(weeklySpecialsLastUpdated)) / 86400000 >= 7));
 assert(active.some(x => x.id === "virgin-year-end-2026-12-18" && x.featured === false));
-assert(active.some(x => x.id === "ncl-dec-50-2026-12-22" && x.featured === false));
+assert(active.some(x => x.id === "ncl-dec-50-2026-12-27" && x.featured === false));
+assert(active.some(x => x.id === "oceania-new-year-2026-12-28" && x.featured === false));
+assert(active.some(x => x.id === "royal-family" && x.featured === false));
+for (const id of ["ncl-dec-50-2026-12-22", "oceania-holiday", "msc-holiday", "sandals-gift", "beaches-gift"]) {
+  assert(all.some(x => x.id === id && x.status === "archived"), `Expired promotion archived: ${id}`);
+}
 assert(all.some(x => x.id === "ncl-dec-50" && x.status === "archived"));
 assert(all.some(x => x.id === "disney-adventure-50" && x.status === "archived"));
 assert(active.every(x => x.verifiedOn === weeklySpecialsLastUpdated && new URL(x.sourceUrl).protocol === "https:"));

@@ -14,20 +14,26 @@ assert.deepEqual(featured.map(x => x.rank), featured.map((_, index) => index + 1
 assert.deepEqual(featured.map(x => x.id), ["sandals-winter-blues-2026-12-29", "beaches-winter-blues-2026-12-29", "holland-start-journey-2026-12-17", "princess-wave", "virgin-wave", "disney-world-spring"]);
 assert(all.every(x => x.status !== "expired"), "Expired records are archived at review");
 assert(featured.every(x => !x.bookBy || (Date.parse(x.bookBy) - Date.parse(weeklySpecialsLastUpdated)) / 86400000 >= 7));
-assert(active.some(x => x.id === "virgin-year-end-2026-12-18" && x.featured === false));
+assert(active.some(x => x.id === "virgin-wave"));
 assert(active.some(x => x.id === "ncl-dec-50-2026-12-27" && x.featured === false));
 assert(active.some(x => x.id === "oceania-new-year-2026-12-28" && x.featured === false));
 assert(active.some(x => x.id === "royal-family" && x.featured === false));
-for (const id of ["ncl-dec-50-2026-12-22", "oceania-holiday", "msc-holiday", "sandals-gift", "beaches-gift"]) {
+for (const id of ["ncl-dec-50-2026-12-22", "oceania-holiday", "msc-holiday", "sandals-gift", "beaches-gift", "viking-holiday", "ama-season", "virgin-year-end-2026-12-18"]) {
   assert(all.some(x => x.id === id && x.status === "archived"), `Expired promotion archived: ${id}`);
 }
 assert(all.some(x => x.id === "ncl-dec-50" && x.status === "archived"));
 assert(all.some(x => x.id === "disney-adventure-50" && x.status === "archived"));
-assert(active.every(x => x.verifiedOn === weeklySpecialsLastUpdated && new URL(x.sourceUrl).protocol === "https:"));
+// A Friday delta retains the actual check date for unchanged records.
+assert(active.every(x => /^\d{4}-\d{2}-\d{2}$/.test(x.verifiedOn) &&
+  Number.isFinite(Date.parse(x.verifiedOn)) && x.verifiedOn <= weeklySpecialsLastUpdated &&
+  new URL(x.sourceUrl).protocol === "https:"));
+for (const id of ["ama-wave-2027-01-01", "viking-wave-2027-01-01"]) {
+  assert(active.some(x => x.id === id && x.verifiedOn === weeklySpecialsLastUpdated && x.featured === false));
+}
 assert(active.every(x => !Number.isFinite(x.fromPrice) || x.fromPrice > 0 && x.priceNote));
 assert(active.some(x => x.id === "msc-grand-voyages-2026-12-18" && x.featured === false));
 assert(all.some(x => x.id === "msc-voyagers-seashore-jan7" && x.status === "archived"));
-assert.equal(active.find(x => x.id === "ama-season").fromPrice, null);
+assert.equal(active.find(x => x.id === "ama-wave-2027-01-01").fromPrice, null);
 
 // Deterministic fixture keeps filter coverage independent of supplier price/offer churn.
 const now = new Date("2026-12-18T15:00:00Z");

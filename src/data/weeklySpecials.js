@@ -2,7 +2,7 @@
 // date together after checking supplier terms. Dashboard-only offers use featured: false.
 // Keep historical offers with archived: true; expired offers are automatically excluded.
 // fromPrice is a supplier-advertised starting fare per person, never a total quote.
-export const weeklySpecialsLastUpdated = "2026-12-29";
+export const weeklySpecialsLastUpdated = "2027-01-01";
 export const weeklySpecials = [
   {
     id: "sandals-winter-blues-2026-12-29", line: "Sandals Resorts", category: "resort", tripType: "All-inclusive resort",
@@ -126,14 +126,36 @@ export const weeklySpecials = [
     sourceUrl: "https://explorajourneys.com/us/en/info/special-offers/exclusive-invitation",
   },
   {
+    id: "ama-wave-2027-01-01", line: "AmaWaterways", category: "river", tripType: "River cruise",
+    destinations: ["Europe","Asia","Egypt","South America"], travelStart: "2027-01-01", travelEnd: "2028-12-31", fromPrice: null, priceNote: null,
+    callout: "River cruise savings", visual: "ama",
+    headline: "Up to $2,500 off + eligible balcony upgrade",
+    offer: "Qualifying balcony cabins receive a one-category upgrade; qualifying suites receive $250 onboard credit instead.",
+    travel: "Select river cruises · 2027–28", bookBy: "2027-03-31",
+    terms: "Cruise Savings, new bookings Jan 1–Mar 31 on select 2027–28 Europe, Mekong, Egypt and Colombia departures with a qualifying retail fare (Save, EBR or SOLO); other Africa itineraries excluded. Savings vary by departure and are per cabin at double occupancy. Eligible balcony categories C/CB–AA (AmaMagna AB, AA, SB, SA) may receive an upgrade subject to availability; suites receive $250 noncash onboard credit per cabin instead. Cruise-only fares include port charges; optional land packages, visas, airfare and gratuities are extra. Combinable with eligible AirPlus, combination-cruise, loyalty, military, future-cruise and referral benefits only. Capacity controls and standard cancellation penalties apply.",
+    featured: false, verifiedOn: "2027-01-01",
+    sourceUrl: "https://www.amawaterways.com/offers/save",
+  },
+  {
+    id: "viking-wave-2027-01-01", line: "Viking", category: "ocean", tripType: "Ocean cruise",
+    destinations: ["Europe","North America","Asia","Transatlantic"], travelStart: "2027-01-01", travelEnd: "2029-12-31",
+    callout: "Ocean & air savings", visual: "viking",
+    headline: "Up to 30% off select ocean cruises",
+    offer: "Eligible voyages include reduced airfare options and a $25 deposit on qualifying departures.",
+    travel: "Select ocean voyages · 2027–29", bookBy: "2027-01-31",
+    terms: "New U.S. bookings Jan 1–31 at double occupancy. Maximum discount is against brochure fare for select departures and cabin categories on six named itineraries; it does not apply to all ocean voyages. $25 deposit applies to departures from June 2027 for voyages of 35 days or less, or from August 2027 for longer voyages; World Cruises excluded. Airfare varies by gateway and departure, with air taxes and surcharges included when purchased through Viking. Optional extras and personal charges additional. Final payment for 2027 voyages is due Feb 18, 2027 or 120 days before departure, whichever is earlier; 2028 voyages June 24, 2027 and 2029 voyages Mar 17, 2028. Capacity-controlled; generally not combinable except Viking Explorer Society travel credits.",
+    featured: false, verifiedOn: "2027-01-01",
+    sourceUrl: "https://www.vikingcruises.com/oceans/promotions.html",
+  },
+  {
     id: "viking-holiday", line: "Viking", category: "ocean", tripType: "Ocean cruise",
     destinations: ["Europe","Caribbean","Asia"], travelStart: "2026-01-01", travelEnd: "2029-12-31",
     callout: "Ocean & air savings", visual: "viking",
     headline: "Up to $6,000 in savings per couple",
     offer: "Some ocean itineraries include airfare offers or a $25 deposit per person.",
     travel: "Select ocean voyages · 2026–29", bookBy: "2026-12-31",
-    terms: "The maximum applies to specific voyages and cabin categories. Air offers vary by gateway. For trips of up to 35 days, the $25 deposit applies to departures from May 2027; longer trips qualify from July 2027. World Cruises are excluded. Early final payment may apply.",
-    featured: false, verifiedOn: "2026-12-29",
+    terms: "Archived January 1: booking window ended Dec 31; prior offer no longer active. The maximum applies to specific voyages and cabin categories. Air offers vary by gateway. For trips of up to 35 days, the $25 deposit applies to departures from May 2027; longer trips qualify from July 2027. World Cruises are excluded. Early final payment may apply.",
+    archived: true, featured: false, verifiedOn: "2026-12-29",
     sourceUrl: "https://www.vikingcruises.com/oceans/promotions.html",
   },
   {
@@ -143,8 +165,8 @@ export const weeklySpecials = [
     headline: "Up to $2,500 off + a balcony upgrade",
     offer: "Eligible balconies get a one-category upgrade. Qualifying suites receive $250 onboard credit instead.",
     travel: "Select river cruises · 2026–28", bookBy: "2026-12-31",
-    terms: "Savings are per cabin at double occupancy; solo travelers receive half the stated savings. Available for new eligible reservations on select departures in Europe, the Mekong, Egypt and Colombia. Entry-level cruise-only fares include port charges; airfare is separate. Upgrades depend on availability and do not apply to suites. Suite credit is onboard spending, not cash. Limited combinability, including eligible AirPlus and loyalty benefits.",
-    featured: false, verifiedOn: "2026-12-29",
+    terms: "Archived January 1: booking window ended Dec 31; prior offer no longer active. Savings are per cabin at double occupancy; solo travelers receive half the stated savings. Available for new eligible reservations on select departures in Europe, the Mekong, Egypt and Colombia. Entry-level cruise-only fares include port charges; airfare is separate. Upgrades depend on availability and do not apply to suites. Suite credit is onboard spending, not cash. Limited combinability, including eligible AirPlus and loyalty benefits.",
+    archived: true, featured: false, verifiedOn: "2026-12-29",
     sourceUrl: "https://www.amawaterways.com/offers/save",
   },
   {
@@ -154,9 +176,9 @@ export const weeklySpecials = [
     headline: "Extra $25–$100 for eligible balcony cabins",
     offer: "Stack the End of Year Sale with eligible Wave savings. Select 6–8-night Sea Terrace bookings receive $50 per cabin; eligible 9+ night balconies receive $100.",
     travel: "Listed voyages · Jan 2–Dec 16, 2027", bookBy: "2026-12-31",
-    terms: "New reservations Dec 18–31 at 11:59 p.m. ET; adults 18+ only. Select listed sailings and Sea Terrace, RockStar or Mega RockStar cabins. Suite credit is $200 for 4–5 nights, $300 for 6–8, or $400 for 9+ nights; balconies receive $25/$50/$100 respectively. Credit is onboard spending, not refundable or cash. Base, Essential and Premium fares qualify; Lock-It-In and specified group/charter rates excluded. Wave fare discount excludes suites and solo cabins; separate Wave drinks credit excludes Mega RockStar. Capacity and combinability limitations apply.",
+    terms: "Archived January 1: booking window ended Dec 31; prior offer no longer active. New reservations Dec 18–31 at 11:59 p.m. ET; adults 18+ only. Select listed sailings and Sea Terrace, RockStar or Mega RockStar cabins. Suite credit is $200 for 4–5 nights, $300 for 6–8, or $400 for 9+ nights; balconies receive $25/$50/$100 respectively. Credit is onboard spending, not refundable or cash. Base, Essential and Premium fares qualify; Lock-It-In and specified group/charter rates excluded. Wave fare discount excludes suites and solo cabins; separate Wave drinks credit excludes Mega RockStar. Capacity and combinability limitations apply.",
     sourceUrl: "https://www.virginvoyages.com/cruise-deals/cruise-vacation-deals",
-    featured: false, verifiedOn: "2026-12-29",
+    archived: true, featured: false, verifiedOn: "2026-12-29",
   },
   {
     id: "msc-grand-voyages-2026-12-18", line: "MSC Cruises", category: "ocean", tripType: "Ocean cruise",
